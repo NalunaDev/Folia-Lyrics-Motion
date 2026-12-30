@@ -1,6 +1,6 @@
 // Kinetic Lyrics by Il-Kikkinu · Folia 适配与扩展 NaLuna。来源和授权状态见 THIRD_PARTY_NOTICES.md。
-const styles="#light{position:absolute;left:0;top:0;width:var(--lsz,1600px);height:var(--lsz,1600px);margin:calc(var(--lsz,1600px)/-2) 0 0 calc(var(--lsz,1600px)/-2);\n  pointer-events:none;opacity:0;mix-blend-mode:screen;will-change:transform,opacity;display:block;\n  transition:transform 1.1s cubic-bezier(.3,.8,.3,1)}\n.ws.glint{text-shadow:0 0 calc(var(--glow,.12em)*2.2) color-mix(in srgb,var(--accent) 60%,white)!important;transition:text-shadow .05s}\n/* transition themes: timing per theme, extra effects via individual 'translate'/'clip-path' so they don't fight the layout transform */\n.t-slam{transition:transform .85s cubic-bezier(.16,1,.3,1),opacity .3s .1s}\n.t-drop{transition:transform .9s cubic-bezier(.34,1.45,.6,1),opacity .25s .1s}\n.t-zoom{transition:transform .7s cubic-bezier(.2,.9,.25,1),opacity .4s .05s}\n.t-spin{transition:transform 1s cubic-bezier(.2,1.2,.3,1),opacity .35s .1s}\n.t-fade{transition:transform 1.4s cubic-bezier(.2,.7,.2,1),opacity .9s}\n.t-wipe{transition:clip-path .55s cubic-bezier(.7,0,.2,1) .05s,opacity .01s .05s;clip-path:inset(0 100% 0 0)}\n.t-wipe.on{clip-path:inset(-40% -12% -40% -12%)}\n.t-rise{transition:clip-path .6s cubic-bezier(.7,0,.2,1) .05s,transform .7s cubic-bezier(.16,1,.3,1),opacity .01s .05s;clip-path:inset(100% 0 0 0)}\n.t-rise.on{clip-path:inset(-40% -12% -40% -12%)}\n.t-glitch{transition:opacity .01s}\n.t-glitch.on{animation:glitch .45s steps(1) both}\n@keyframes glitch{0%{translate:-40px 6px;opacity:.9}12%{translate:28px -10px}24%{translate:-14px 3px;opacity:.4}36%{translate:22px 0;opacity:1}48%{translate:-6px -4px}60%{translate:10px 2px;opacity:.6}72%{translate:-3px 0;opacity:1}100%{translate:0 0}}\n.t-pop{transition:transform .55s cubic-bezier(.3,1.8,.5,1),opacity .15s .05s}\n.t-gravity{transition:transform .95s cubic-bezier(.3,1.35,.55,1) .18s,opacity .01s .18s}\n.t-carry{transition:transform .75s cubic-bezier(.65,0,.25,1),opacity .01s}\n.t-collide{transition:opacity .01s}\n.carried .ws{opacity:.4}.carried .ws.on{opacity:1}\n.t-flip,.t-swing{transition:transform .8s cubic-bezier(.2,1.25,.35,1),opacity .2s .05s;transform-origin:50% 50%;backface-visibility:hidden}\n.t-stretch{transition:transform .6s cubic-bezier(.15,1.3,.3,1),opacity .15s}\n.t-squash{transition:transform .5s cubic-bezier(.3,1.9,.5,1),opacity .1s}\n.t-rubber{transition:transform .9s cubic-bezier(.2,2.2,.4,.8),opacity .1s}\n.t-skew{transition:transform .75s cubic-bezier(.16,1.15,.3,1),opacity .2s .05s}\n.t-fly{transition:transform 1s cubic-bezier(.12,.9,.25,1),opacity .3s .1s}\n.t-orbit{transition:transform 1.1s cubic-bezier(.25,.9,.3,1),opacity .35s .1s}\n.t-split{transition:clip-path .6s cubic-bezier(.7,0,.2,1) .05s,opacity .01s .05s;clip-path:inset(0 50% 0 50%)}\n.t-split.on{clip-path:inset(-40% -12% -40% -12%)}\n.t-iris{transition:clip-path .7s cubic-bezier(.6,0,.2,1) .05s,transform .9s cubic-bezier(.2,.8,.3,1),opacity .01s .05s;clip-path:circle(0% at 50% 50%)}\n.t-iris.on{clip-path:circle(110% at 50% 50%)}\n.t-cascade,.t-wave{transition:opacity .01s}\n.l{display:inline-block}\n.t-cascade .l{opacity:0;translate:0 -.7em;rotate:-12deg;transition:translate .45s cubic-bezier(.2,1.5,.4,1),rotate .45s,opacity .15s;transition-delay:calc(var(--i)*28ms)}\n.t-cascade .ws.on .l{opacity:1;translate:0 0;rotate:0deg}\n.t-wave .l{opacity:0;translate:0 .55em;scale:.6;transition:translate .5s cubic-bezier(.3,1.6,.5,1),scale .5s cubic-bezier(.3,1.6,.5,1),opacity .2s;transition-delay:calc(var(--i)*35ms)}\n.t-wave .ws.on .l{opacity:1;translate:0 0;scale:1}\n.ex-glitch{animation:glitchOut .3s steps(1) forwards}\n@keyframes glitchOut{0%{translate:0 0}25%{translate:30px -8px;opacity:.7}50%{translate:-24px 6px;opacity:.9}75%{translate:12px 0;opacity:.3}100%{translate:0 0;opacity:0}}\n/* words are inline-blocks so each can move on its own (spaces live outside the spans) */\n.ws{display:inline-block}\n.adlib{font-family:Consolas,\"Cascadia Mono\",monospace;text-transform:lowercase;letter-spacing:.2em;opacity:.55}\n#stage{position:absolute;inset:0}\n#mgl{position:absolute;left:0;top:0;overflow:hidden;pointer-events:none;contain:strict;color:var(--text)}#mgpan,#mgtop{position:absolute;inset:0;pointer-events:none}#mgtop{z-index:20}.paper.mgShot #tickbox{display:none}\n.paper.mgAcc #stage{--text:#0b0b0d;--accent:#f4f1ea}.paper.mgPaper #stage{--text:#0b0b0d}.paper.mgAcc #stage .ws,.paper.mgPaper #stage .ws,.paper.mgAcc #stage .u,.paper.mgPaper #stage .u{color:#0b0b0d!important;text-shadow:none!important;-webkit-text-stroke-color:#0b0b0d!important}.paper.mgAcc #stage .ws.key,.paper.mgAcc #stage .u.key{color:#f4f1ea!important}\n.mgp{position:absolute;transition:background .25s}.mgs{position:absolute;inset:0;z-index:1}\n.mgm{position:absolute;overflow:hidden;white-space:nowrap}.mgi{position:absolute;left:0;white-space:nowrap;will-change:transform}\n.mgb{position:absolute;inset:0;transform:scaleX(0)}.mgfw{position:absolute;inset:0;overflow:hidden;will-change:transform}\n.mgo{color:transparent!important;-webkit-text-stroke-width:.022em}.mgl1{position:absolute}.mgcur{position:absolute;left:0;top:0}\n.mgwipe{position:absolute;inset:0;z-index:5}.mgflash{position:absolute;inset:0;background:#fff;z-index:6;opacity:0}\n.mg-big{font-family:\"Bahnschrift\",Anton,Impact,\"Microsoft YaHei UI\",\"Yu Gothic UI\",\"Malgun Gothic\",sans-serif;font-weight:700;font-stretch:condensed;font-variation-settings:\"wdth\" 75,\"wght\" 700;text-transform:uppercase;line-height:.9;font-synthesis:none}\n.mg-blk{font-family:\"Segoe UI Black\",\"Archivo Black\",\"Microsoft YaHei\",\"Yu Gothic\",\"Malgun Gothic\",sans-serif;font-weight:900;line-height:.98;letter-spacing:-.03em;font-synthesis:none}\n.mg-mono{font-family:Consolas,\"Anonymous Pro\",\"MS Gothic\",monospace;text-transform:uppercase;letter-spacing:.3em;line-height:1.3}\n.mg-mono2{font-family:Consolas,\"Anonymous Pro\",\"MS Gothic\",monospace;line-height:1.3}\n.box{position:absolute;overflow:visible;will-change:transform}\n.exit,.cam{position:absolute;inset:0;transform-origin:center}\n.exit{transition:transform .6s cubic-bezier(.6,0,.4,1),opacity .55s ease .05s}\n.cam{animation:drift 40s ease-in-out infinite alternate}\n@keyframes drift{from{transform:rotate(-.6deg) scale(1)}to{transform:rotate(.6deg) scale(1.012)}}\n.grp{position:absolute;inset:0;pointer-events:none}\n.u{position:absolute;left:0;top:0;white-space:nowrap;line-height:.9;\n   will-change:auto}\n.ws{opacity:0;transition:opacity .15s}\n.ws.on{opacity:1}\n.ws.hot{text-shadow:0 0 var(--glow,.12em) color-mix(in srgb,var(--accent) 70%,transparent)}\n\n.f-cond{font-family:\"Bahnschrift\",\"Microsoft YaHei UI\",\"Yu Gothic UI\",\"Malgun Gothic\",sans-serif;font-weight:700;font-stretch:condensed;font-variation-settings:\"wdth\" 75,\"wght\" 700;text-transform:uppercase;letter-spacing:-.01em}\n.f-black{font-family:\"Segoe UI Black\",\"Segoe UI\",\"Microsoft YaHei\",\"Yu Gothic\",\"Malgun Gothic\",sans-serif;font-weight:900;letter-spacing:-.04em}\n.f-impact{font-family:Impact,Haettenschweiler,\"Microsoft YaHei\",\"Yu Gothic\",\"Malgun Gothic\",sans-serif;text-transform:uppercase}\n.f-serif{font-family:Georgia,\"Times New Roman\",\"SimSun\",\"Yu Mincho\",\"Batang\",serif;font-style:italic;font-weight:400;letter-spacing:-.02em}\n.f-mono{font-family:Consolas,\"Cascadia Mono\",\"MS Gothic\",\"SimHei\",monospace;text-transform:uppercase;letter-spacing:.35em;font-weight:400}\n\n.acc{color:var(--accent)}\n.outline{color:transparent;-webkit-text-stroke:max(1.5px,.018em) var(--text)}\n.outline.acc{-webkit-text-stroke-color:var(--accent)}\n.ghost{color:transparent;-webkit-text-stroke:max(1px,.012em) var(--text)}";
-const english={"流动字幕 · 完全自定义":"Lyrics Motion · Custom","构图预览":"Layout preview","无":"None","基线流动":"Baseline flow","堆叠":"Stack","主视觉":"Hero word","阶梯":"Stairs","立柱":"Column","对角":"Diagonal","居中":"Centered","网格":"Grid","锯齿":"Zigzag","十字":"Cross","画框":"Frame","高塔":"Tower","拱形":"Arch","金字塔":"Pyramid","波浪":"Wave","螺旋":"Spiral","回声":"Echo","倒影":"Reflection","圆环":"Ring","转角":"Corner","斜切拖影":"Diagonal trail","广告牌":"Billboard","引语":"Quotation","打字机":"Typewriter","首字放大":"Drop cap","错落":"Staggered","散布":"Scatter","大字报":"Bold poster","攀爬":"Climb","首尾强调":"First and last","头条":"Headline","双柱":"Twin columns","旗帜":"Banners","扇形":"Fan","剪贴":"Collage","斜叠":"Tilted stack","书挡":"Bookends","菱形":"Diamond","仅显示所选构图，不兼容的句子跳过。选择无恢复自动构图。":"Show only this layout and skip incompatible lines. Choose None to resume automatic layouts.","实时预览":"Live preview","进场预览":"Entrance preview","弹出":"Pop","落下":"Drop","重力坠落":"Free fall","横冲":"Slam","推近":"Zoom in","旋转":"Spin","淡入":"Fade in","升起":"Rise","横向擦入":"Horizontal wipe","中分":"Split reveal","圆形展开":"Iris","翻牌":"Flip","开门":"Swing open","拉伸":"Stretch","压扁":"Squash","弹性":"Elastic","倾斜滑入":"Skew slide","飞入":"Fly in","绕入":"Orbit","逐字落":"Letter drop","逐字浪":"Letter wave","碰撞":"Collision","仅使用所选进场。单独预览时使用基线排版。海报使用内置进场。":"Preview this entrance on the selected layout or on Baseline flow if no layout is selected. Posters use their own entrances.","风格预设":"Style preset","自定义":"Custom","清静":"Calm","均衡":"Balanced","炸场":"High energy","混乱":"Chaotic","预设会接管镜头、进场、混乱程度和音乐动效。选回自定义，恢复自己的参数。":"Presets override camera movement, entrances, layout randomness and music effects. Choose Custom to restore your settings.","风格与构图":"Style and layout","自动构图的混乱程度（%）":"Auto layout randomness (%)","主字体":"Main font","跟随 Folia":"Use Folia font","窄体":"Condensed","黑体":"Heavy sans","粗冲击":"Impact font","衬线斜体":"Italic serif","等宽":"Monospace","所有文字构图、动效海报和留影统一使用该字体，翻译不变。":"Applies to all layouts, posters and trails. The translation font stays the same.","镜头模式":"Camera mode","跟随唱词":"Follow Words","长运镜 · 一镜到底":"One Take","网页自动":"Auto (original)","节奏推拉":"Rhythmic zoom","轻微移动":"Subtle motion","固定":"Fixed","跟随唱词：每句都跟词。长运镜：在同一张画布上一直跟词，连续接句不重置镜头。网页自动 / 节奏推拉 / 轻微移动 / 固定：按网页原稿的镜头方式。句子之间的交接方式由下面的「句子转场」决定。":"Follow Words tracks each line separately. One Take follows the lyrics across lines without resetting the camera. The other modes use the original camera behavior. Use Line transition to control how lines change.","镜头":"Camera","句子转场":"Line transition","直接切换":"Cut","淡出淡入":"Crossfade","上推":"Push up","仅控制换句时的画面效果。跨句连续运镜请在镜头模式中选择「长运镜 · 一镜到底」。":"Applies when lines change. For continuous camera movement across lines, select One Take under Camera mode.","跟随唱词 · 共词继承":"Follow Words · Carry shared words","共词继承概率（%）":"Word carryover chance (%)","共词匹配范围":"Shared word matching","优先句尾接句尾，其次句尾接句首":"End to end, then end to start","仅句尾接句尾":"End to end only","仅句尾接句首":"End to start only","任意位置（优先可见共词）":"Anywhere (visible words first)","跟随唱词时，每对相邻歌词最多迁移一个共词。忽略大小写和首尾标点。任意位置优先选画面内的共词，同等条件优先句尾。屏外共词从对应边缘接回。":"Follow Words carries one shared word at most between consecutive lines, ignoring case and surrounding punctuation. Anywhere prioritizes visible words, then line endings. Offscreen words return from the nearest edge.","镜头平滑度（%）":"Camera smoothing (%)","移镜方向":"Pan direction","自动转向":"Auto","向右":"Right","向下":"Down","向左":"Left","向上":"Up","移镜时长上限（毫秒）":"Max pan duration (ms)","移镜倾角（度）":"Camera roll (°)","移镜拉远（%）":"Pullback (%)","一镜到底 · 前句留影（%）":"One Take · Trail opacity (%)","一镜到底 · 留影时长（毫秒，含退场）":"One Take · Trail duration incl. exit (ms)","一镜到底 · 留影消失动画":"One Take · Trail exit","渐隐":"Fade out","模糊渐隐":"Blur and fade","缩小渐隐":"Shrink and fade","直接消失":"Disappear instantly","仅一镜到底生效。跟随唱词只保留继承的共词。时长从下一句起唱算起，设为 0 关闭留影。":"Only One Take leaves a trail. Follow Words keeps just the shared word. The timer starts when the next line begins. Set the duration to 0 to disable trails.","等末音唱完再移镜（长运镜可延续至下句）":"Wait for the last note before panning (One Take may continue into the next line)","镜头移动强度（%）":"Camera movement (%)","音乐呼吸（%）":"Music pulse (%)","音乐与文字":"Music and text","鼓点动效":"Beat effect","整体弹跳 + 字块抖动":"Bounce and shake words","整体弹跳":"Bounce entire layout","字块抖动":"Shake words","关闭":"Off","鼓点力度（%）":"Beat strength (%)","鼓点环境光":"Ambient beat lighting","歌词字号倍率":"Lyric font scale","画布大小（%）":"Canvas size (%)","跟随唱词和长运镜可以放大到 140%。其他模式按整屏排版，最多用到 100%。":"Follow Words and One Take support up to 140%. Other modes fit the screen and are capped at 100%.","显示翻译":"Show translation","显示歌名和歌手":"Show song title and artist","当前唱词发光":"Glow on active word","跟随播放器主题色":"Use player theme colors","副歌整屏换色":"Change background color during chorus","强调色（如 #ff5679，留空跟随主题）":"Accent color (e.g. #ff5679, blank for theme)","精细控制":"Fine tuning","文字颜色（留空跟随主题）":"Text color (blank for theme)","翻译 / 歌名颜色（留空跟随文字颜色）":"Translation and title color (blank for text color)","英文强制大写":"Uppercase English lyrics","发光强度（%）":"Glow intensity (%)","翻译字号（%）":"Translation size (%)","底部安全区（%）":"Bottom safe area (%)","句末镜头回正（关闭则停在最后唱到的词）":"Recenter after each line (off keeps the last word in focus)","歌词水平偏移（%）":"Horizontal offset (%)","歌词垂直偏移（%）":"Vertical offset (%)","鼓点灵敏度（%）":"Beat sensitivity (%)","文字构图 · 勾选要用的":"Text layouts · Select to enable","色条揭幕":"Color bar reveal","动效海报 · 勾选要用的":"Animated posters · Select to enable","冲击":"Impact","巨字":"Giant type","方框印章":"Boxed stamp","逐级上升":"Rising steps","杂志标题":"Magazine headline","分屏":"Split screen","横幅":"Banner","英文打字":"English typewriter","跑马灯":"Marquee","渐强":"Crescendo","对列":"Facing columns","荧光笔":"Highlighter","章节":"Chapter","快切":"Rapid cuts","进场动画 · 勾选要用的":"Entrances · Select to enable"};
+const styles="#light{position:absolute;left:0;top:0;width:var(--lsz,1600px);height:var(--lsz,1600px);margin:calc(var(--lsz,1600px)/-2) 0 0 calc(var(--lsz,1600px)/-2);\n  pointer-events:none;opacity:0;mix-blend-mode:screen;will-change:transform,opacity;display:block;\n  transition:transform 1.1s cubic-bezier(.3,.8,.3,1)}\n.ws.glint{text-shadow:0 0 calc(var(--glow,.12em)*2.2) color-mix(in srgb,var(--accent) 60%,white)!important;transition:text-shadow .05s}\n/* transition themes: timing per theme, extra effects via individual 'translate'/'clip-path' so they don't fight the layout transform */\n.t-slam{transition:transform .85s cubic-bezier(.16,1,.3,1),opacity .3s .1s}\n.t-drop{transition:transform .9s cubic-bezier(.34,1.45,.6,1),opacity .25s .1s}\n.t-zoom{transition:transform .7s cubic-bezier(.2,.9,.25,1),opacity .4s .05s}\n.t-spin{transition:transform 1s cubic-bezier(.2,1.2,.3,1),opacity .35s .1s}\n.t-fade{transition:transform 1.4s cubic-bezier(.2,.7,.2,1),opacity .9s}\n.t-wipe{transition:clip-path .55s cubic-bezier(.7,0,.2,1) .05s,opacity .01s .05s;clip-path:inset(0 100% 0 0)}\n.t-wipe.on{clip-path:inset(-40% -12% -40% -12%)}\n.t-rise{transition:clip-path .6s cubic-bezier(.7,0,.2,1) .05s,transform .7s cubic-bezier(.16,1,.3,1),opacity .01s .05s;clip-path:inset(100% 0 0 0)}\n.t-rise.on{clip-path:inset(-40% -12% -40% -12%)}\n.t-glitch{transition:opacity .01s}\n.t-glitch.on{animation:glitch .45s steps(1) both}\n@keyframes glitch{0%{translate:-40px 6px;opacity:.9}12%{translate:28px -10px}24%{translate:-14px 3px;opacity:.4}36%{translate:22px 0;opacity:1}48%{translate:-6px -4px}60%{translate:10px 2px;opacity:.6}72%{translate:-3px 0;opacity:1}100%{translate:0 0}}\n.t-pop{transition:transform .55s cubic-bezier(.3,1.8,.5,1),opacity .15s .05s}\n.t-gravity{transition:transform .95s cubic-bezier(.3,1.35,.55,1) .18s,opacity .01s .18s}\n.t-carry{transition:transform .75s cubic-bezier(.65,0,.25,1),opacity .01s}\n.t-collide{transition:opacity .01s}\n.carried .ws{opacity:.4}.carried .ws.on{opacity:1}\n.t-flip,.t-swing{transition:transform .8s cubic-bezier(.2,1.25,.35,1),opacity .2s .05s;transform-origin:50% 50%;backface-visibility:hidden}\n.t-stretch{transition:transform .6s cubic-bezier(.15,1.3,.3,1),opacity .15s}\n.t-squash{transition:transform .5s cubic-bezier(.3,1.9,.5,1),opacity .1s}\n.t-rubber{transition:transform .9s cubic-bezier(.2,2.2,.4,.8),opacity .1s}\n.t-skew{transition:transform .75s cubic-bezier(.16,1.15,.3,1),opacity .2s .05s}\n.t-fly{transition:transform 1s cubic-bezier(.12,.9,.25,1),opacity .3s .1s}\n.t-orbit{transition:transform 1.1s cubic-bezier(.25,.9,.3,1),opacity .35s .1s}\n.t-split{transition:clip-path .6s cubic-bezier(.7,0,.2,1) .05s,opacity .01s .05s;clip-path:inset(0 50% 0 50%)}\n.t-split.on{clip-path:inset(-40% -12% -40% -12%)}\n.t-iris{transition:clip-path .7s cubic-bezier(.6,0,.2,1) .05s,transform .9s cubic-bezier(.2,.8,.3,1),opacity .01s .05s;clip-path:circle(0% at 50% 50%)}\n.t-iris.on{clip-path:circle(110% at 50% 50%)}\n.t-cascade,.t-wave{transition:opacity .01s}\n.l{display:inline-block}\n.t-cascade .l{opacity:0;translate:0 -.7em;rotate:-12deg;transition:translate .45s cubic-bezier(.2,1.5,.4,1),rotate .45s,opacity .15s;transition-delay:calc(var(--i)*28ms)}\n.t-cascade .ws.on .l{opacity:1;translate:0 0;rotate:0deg}\n.t-wave .l{opacity:0;translate:0 .55em;scale:.6;transition:translate .5s cubic-bezier(.3,1.6,.5,1),scale .5s cubic-bezier(.3,1.6,.5,1),opacity .2s;transition-delay:calc(var(--i)*35ms)}\n.t-wave .ws.on .l{opacity:1;translate:0 0;scale:1}\n.ex-glitch{animation:glitchOut .3s steps(1) forwards}\n@keyframes glitchOut{0%{translate:0 0}25%{translate:30px -8px;opacity:.7}50%{translate:-24px 6px;opacity:.9}75%{translate:12px 0;opacity:.3}100%{translate:0 0;opacity:0}}\n/* words are inline-blocks so each can move on its own (spaces live outside the spans) */\n.ws{display:inline-block}\n.adlib{font-family:Consolas,\"Cascadia Mono\",monospace;text-transform:lowercase;letter-spacing:.2em;opacity:.55}\n#stage{position:absolute;inset:0}\n#mgl{position:absolute;left:0;top:0;overflow:hidden;pointer-events:none;contain:strict;color:var(--text)}\n.mgs{position:absolute;inset:0;z-index:1}\n.mgm{position:absolute;overflow:hidden;white-space:nowrap}.mgi{position:absolute;left:0;white-space:nowrap;will-change:transform}\n.mgb{position:absolute;inset:0;transform:scaleX(0)}.mgfw{position:absolute;inset:0;overflow:hidden;will-change:transform}\n.mgo{color:transparent!important;-webkit-text-stroke-width:.022em}.mgl1{position:absolute}.mgcur{position:absolute;left:0;top:0}\n.mg-big{font-family:\"Bahnschrift\",Anton,Impact,\"Microsoft YaHei UI\",\"Yu Gothic UI\",\"Malgun Gothic\",sans-serif;font-weight:700;font-stretch:condensed;font-variation-settings:\"wdth\" 75,\"wght\" 700;text-transform:uppercase;line-height:.9;font-synthesis:none}\n.mg-blk{font-family:\"Segoe UI Black\",\"Archivo Black\",\"Microsoft YaHei\",\"Yu Gothic\",\"Malgun Gothic\",sans-serif;font-weight:900;line-height:.98;letter-spacing:-.03em;font-synthesis:none}\n.mg-mono{font-family:Consolas,\"Anonymous Pro\",\"MS Gothic\",monospace;text-transform:uppercase;letter-spacing:.3em;line-height:1.3}\n.mg-mono2{font-family:Consolas,\"Anonymous Pro\",\"MS Gothic\",monospace;line-height:1.3}\n.box{position:absolute;overflow:visible;will-change:transform}\n.exit,.cam{position:absolute;inset:0;transform-origin:center}\n.exit{transition:transform .6s cubic-bezier(.6,0,.4,1),opacity .55s ease .05s}\n.cam{animation:drift 40s ease-in-out infinite alternate}\n@keyframes drift{from{transform:rotate(-.6deg) scale(1)}to{transform:rotate(.6deg) scale(1.012)}}\n.grp{position:absolute;inset:0;pointer-events:none}\n.u{position:absolute;left:0;top:0;white-space:nowrap;line-height:.9;\n   will-change:auto}\n.ws{opacity:0;transition:opacity .15s}\n.ws.on{opacity:1}\n.ws.hot{text-shadow:0 0 var(--glow,.12em) color-mix(in srgb,var(--accent) 70%,transparent)}\n\n.f-cond{font-family:\"Bahnschrift\",\"Microsoft YaHei UI\",\"Yu Gothic UI\",\"Malgun Gothic\",sans-serif;font-weight:700;font-stretch:condensed;font-variation-settings:\"wdth\" 75,\"wght\" 700;text-transform:uppercase;letter-spacing:-.01em}\n.f-black{font-family:\"Segoe UI Black\",\"Segoe UI\",\"Microsoft YaHei\",\"Yu Gothic\",\"Malgun Gothic\",sans-serif;font-weight:900;letter-spacing:-.04em}\n.f-impact{font-family:Impact,Haettenschweiler,\"Microsoft YaHei\",\"Yu Gothic\",\"Malgun Gothic\",sans-serif;text-transform:uppercase}\n.f-serif{font-family:Georgia,\"Times New Roman\",\"SimSun\",\"Yu Mincho\",\"Batang\",serif;font-style:italic;font-weight:400;letter-spacing:-.02em}\n.f-mono{font-family:Consolas,\"Cascadia Mono\",\"MS Gothic\",\"SimHei\",monospace;text-transform:uppercase;letter-spacing:.35em;font-weight:400}\n\n.acc{color:var(--accent)}\n.outline{color:transparent;-webkit-text-stroke:max(1.5px,.018em) var(--text)}\n.outline.acc{-webkit-text-stroke-color:var(--accent)}\n.ghost{color:transparent;-webkit-text-stroke:max(1px,.012em) var(--text)}";
+const english={"流动字幕 · 完全自定义":"Lyrics Motion · Custom","构图预览":"Layout preview","无":"None","基线流动":"Baseline flow","堆叠":"Stack","主视觉":"Hero word","阶梯":"Stairs","立柱":"Column","对角":"Diagonal","居中":"Centered","网格":"Grid","锯齿":"Zigzag","十字":"Cross","画框":"Frame","高塔":"Tower","拱形":"Arch","金字塔":"Pyramid","波浪":"Wave","螺旋":"Spiral","回声":"Echo","倒影":"Reflection","圆环":"Ring","转角":"Corner","斜切拖影":"Diagonal trail","广告牌":"Billboard","引语":"Quotation","打字机":"Typewriter","首字放大":"Drop cap","错落":"Staggered","散布":"Scatter","大字报":"Bold poster","攀爬":"Climb","首尾强调":"First and last","头条":"Headline","双柱":"Twin columns","旗帜":"Banners","扇形":"Fan","剪贴":"Collage","斜叠":"Tilted stack","书挡":"Bookends","菱形":"Diamond","仅显示所选构图，不兼容的句子跳过。选择无恢复自动构图。":"Show only this layout and skip incompatible lines. Choose None to resume automatic layouts.","实时预览":"Live preview","进场预览":"Entrance preview","弹出":"Pop","落下":"Drop","重力坠落":"Free fall","横冲":"Slam","推近":"Zoom in","旋转":"Spin","淡入":"Fade in","升起":"Rise","横向擦入":"Horizontal wipe","中分":"Split reveal","圆形展开":"Iris","翻牌":"Flip","开门":"Swing open","拉伸":"Stretch","压扁":"Squash","弹性":"Elastic","倾斜滑入":"Skew slide","飞入":"Fly in","绕入":"Orbit","逐字落":"Letter drop","逐字浪":"Letter wave","碰撞":"Collision","仅使用所选进场。单独预览时使用基线排版。海报使用内置进场。":"Preview this entrance on the selected layout or on Baseline flow if no layout is selected. Posters use their own entrances.","风格预设":"Style preset","自定义":"Custom","清静":"Calm","均衡":"Balanced","炸场":"High energy","混乱":"Chaotic","预设会接管镜头、进场、混乱程度和音乐动效。选回自定义，恢复自己的参数。":"Presets override camera movement, entrances, layout randomness and music effects. Choose Custom to restore your settings.","风格与构图":"Style and layout","自动构图的混乱程度（%）":"Auto layout randomness (%)","主字体":"Main font","跟随 Folia":"Use Folia font","窄体":"Condensed","黑体":"Heavy sans","粗冲击":"Impact font","衬线斜体":"Italic serif","等宽":"Monospace","所有文字构图、动效海报和留影统一使用该字体，翻译不变。":"Applies to all layouts, posters and trails. The translation font stays the same.","镜头模式":"Camera mode","跟随唱词":"Follow Words","长运镜 · 一镜到底":"One Take","网页自动":"Auto (original)","节奏推拉":"Rhythmic zoom","轻微移动":"Subtle motion","固定":"Fixed","镜头":"Camera","句子转场":"Line transition","直接切换":"Cut","淡出淡入":"Crossfade","上推":"Push up","共词继承概率（%）":"Word carryover chance (%)","共词匹配范围":"Shared word matching","优先句尾接句尾，其次句尾接句首":"End to end, then end to start","仅句尾接句尾":"End to end only","仅句尾接句首":"End to start only","任意位置（优先可见共词）":"Anywhere (visible words first)","镜头平滑度（%）":"Camera smoothing (%)","移镜方向":"Pan direction","自动转向":"Auto","向右":"Right","向下":"Down","向左":"Left","向上":"Up","移镜时长上限（毫秒）":"Max pan duration (ms)","移镜倾角（度）":"Camera roll (°)","移镜拉远（%）":"Pullback (%)","渐隐":"Fade out","模糊渐隐":"Blur and fade","缩小渐隐":"Shrink and fade","直接消失":"Disappear instantly","镜头移动强度（%）":"Camera movement (%)","音乐呼吸（%）":"Music pulse (%)","音乐与文字":"Music and text","鼓点动效":"Beat effect","整体放大回弹":"Zoom and rebound","歌词触发频段（%）":"Lyric trigger range (%)","灯光触发频段（%）":"Light trigger range (%)","间奏显示歌名和歌手":"Show title and artist during interludes","整体弹跳 + 字块抖动":"Bounce and shake words","整体弹跳":"Bounce entire layout","字块抖动":"Shake words","关闭":"Off","鼓点力度（%）":"Beat strength (%)","鼓点环境光":"Ambient beat lighting","歌词字号倍率":"Lyric font scale","画布大小（%）":"Canvas size (%)","跟随唱词和长运镜可以放大到 140%。其他模式按整屏排版，最多用到 100%。":"Follow Words and One Take support up to 140%. Other modes fit the screen and are capped at 100%.","显示翻译":"Show translation","当前唱词发光":"Glow on active word","跟随播放器主题色":"Use player theme colors","强调色（如 #ff5679，留空跟随主题）":"Accent color (e.g. #ff5679, blank for theme)","精细控制":"Fine tuning","文字颜色（留空跟随主题）":"Text color (blank for theme)","翻译 / 歌名颜色（留空跟随文字颜色）":"Translation and title color (blank for text color)","英文强制大写":"Uppercase English lyrics","发光强度（%）":"Glow intensity (%)","翻译字号（%）":"Translation size (%)","底部安全区（%）":"Bottom safe area (%)","句末镜头回正":"Recenter at line end","歌词水平偏移（%）":"Horizontal offset (%)","歌词垂直偏移（%）":"Vertical offset (%)","鼓点灵敏度（%）":"Beat sensitivity (%)","文字构图 · 勾选要用的":"Text layouts · Select to enable","色条揭幕":"Color bar reveal","动效海报 · 勾选要用的":"Animated posters · Select to enable","冲击":"Impact","巨字":"Giant type","方框印章":"Boxed stamp","逐级上升":"Rising steps","杂志标题":"Magazine headline","分屏":"Split screen","横幅":"Banner","英文打字":"English typewriter","跑马灯":"Marquee","渐强":"Crescendo","对列":"Facing columns","荧光笔":"Highlighter","章节":"Chapter","快切":"Rapid cuts","进场动画 · 勾选要用的":"Entrances · Select to enable","前句留影不透明度（%）":"Previous line opacity (%)","一镜到底 · 专属":"One Take only","留影时长（毫秒，含退场）":"Trail duration incl. exit (ms)","留影消失动画":"Trail exit","跟随唱词 · 专属":"Follow Words only","共词继承":"Carry shared words","等末音唱完再移镜":"Wait for the last note before panning","仅在「一镜到底」生效。设为 0 关闭留影。":"One Take only. Set to 0 to disable trails.","仅在「一镜到底」生效。从下一句起唱算起，设为 0 关闭留影。":"One Take only. Starts when the next line begins. Set to 0 to disable trails.","仅在「一镜到底」开启留影时生效。":"One Take only, with trails enabled.","仅在「跟随唱词」生效。相邻两句有匹配词时才尝试继承，设为 0 关闭。":"Follow Words only. Applies when adjacent lines share a word. Set to 0 to disable.","「跟随唱词」逐句跟拍，可继承共词。「一镜到底」连续跨句运镜，可保留前句留影。手动切换镜头请先选「自定义」预设。":"Follow Words can carry a shared word. One Take moves between lines and can leave trails. Choose the Custom preset to change cameras manually.","适用于所有镜头。仅控制新句入场，构图或进场预览时不生效。":"Works with all cameras. Affects line entrances only. Disabled during layout or entrance previews.","仅在「跟随唱词」和「一镜到底」生效。":"Follow Words and One Take only.","「固定」镜头下不生效。":"Has no effect with the Fixed camera.","「跟随唱词」每句可回正。「一镜到底」仅在没有下一段时回正。其他镜头不生效。":"Follow Words can recenter after each line. One Take recenters only at the very end. Other cameras are unaffected.","仅在「跟随唱词」生效。「一镜到底」和单项预览不继承共词。":"Follow Words only. Disabled in One Take and during individual previews.","仅在「一镜到底」生效。":"One Take only.","仅在「一镜到底」生效。移镜可延续至下一句。":"One Take only. The pan may continue into the next line.","仅在开启鼓点动效时生效。0% 只听低音，50% 加入中频，100% 包含高频。":"Requires a beat effect. 0% detects bass only, 50% adds mids, and 100% includes treble.","仅在开启鼓点环境光时生效。0% 只听低音，50% 加入中频，100% 包含高频。":"Requires beat lighting. 0% detects bass only, 50% adds mids, and 100% includes treble.","仅在超过 10 秒的间奏中生效。构图或进场预览时不显示。":"Only for breaks longer than 10 seconds. Hidden during layout or entrance previews.","仅在「跟随唱词」开启共词继承时生效。每次最多继承一个词，忽略大小写和首尾标点。":"Requires word carryover in Follow Words. Carries at most one word, ignoring case and surrounding punctuation.","仅调整文字构图的唱词发光，海报发光强度固定。":"Adjusts word glow in text layouts only. Posters use a fixed glow strength.","仅在显示翻译时生效。":"Only applies when translations are visible."};
 function zh(t){
  const poster=t.startsWith('海报 · ');
  const translation=english[poster?t.slice('海报 · '.length):t];
@@ -19,6 +19,19 @@ const select=(key,title,items,help)=>({key,type:'select',label:zh(title),default
 const knob=(key,title,min,max,step,defaultValue)=>({key,label:zh(title),type:'number',min,max,step,defaultValue});
 const flag=(key,title,defaultValue)=>({key,label:zh(title),type:'boolean',defaultValue});
 const group=(title,...items)=>items.map(item=>({...item,group:zh(title)}));
+const note=(field,help)=>({...field,description:zh(help)});
+const trailFields=[
+ note(knob('trail','前句留影不透明度（%）',0,50,5,25),'仅在「一镜到底」生效。设为 0 关闭留影。'),
+ note(knob('trailMs','留影时长（毫秒，含退场）',0,5000,50,1000),'仅在「一镜到底」生效。从下一句起唱算起，设为 0 关闭留影。'),
+ note(select('trailExit','留影消失动画',[['fade','渐隐'],['blur','模糊渐隐'],['shrink','缩小渐隐'],['cut','直接消失']]),'仅在「一镜到底」开启留影时生效。')];
+const carryChance=note(knob('inheritChance','共词继承概率（%）',0,100,5,30),'仅在「跟随唱词」生效。相邻两句有匹配词时才尝试继承，设为 0 关闭。');
+const bandRange=(key,title,help)=>note(knob(key,title,0,100,5,0),help);
+const beatFields=[
+ select('beatMode','鼓点动效',[['both','整体弹跳 + 字块抖动'],['bounce','整体弹跳'],['shake','字块抖动'],['scale','整体放大回弹'],['off','关闭']]),
+ knob('power','鼓点力度（%）',0,150,5,70),
+ bandRange('beatBand','歌词触发频段（%）','仅在开启鼓点动效时生效。0% 只听低音，50% 加入中频，100% 包含高频。'),
+ flag('flash','鼓点环境光',true),
+ bandRange('lightBand','灯光触发频段（%）','仅在开启鼓点环境光时生效。0% 只听低音，50% 加入中频，100% 包含高频。')];
 const LAYOUTS=[['flow','基线流动'],['stack','堆叠'],['hero','主视觉'],['stair','阶梯'],['column','立柱'],['split','对角'],['center','居中'],['grid','网格'],['zigzag','锯齿'],['cross','十字'],['frame','画框'],['tower','高塔'],['arc','拱形'],['pyramid','金字塔'],['wave','波浪'],['spiral','螺旋'],['echo','回声'],['mirror','倒影'],['ring','圆环'],['corner','转角'],['diag','斜切拖影'],['billboard','广告牌'],['quote','引语'],['typewriter','打字机'],['initial','首字放大'],['chaos','错落'],['scatter','散布'],['caps','大字报'],['climb','攀爬'],['sandwich','首尾强调'],['headline','头条'],['pillars','双柱'],['banners','旗帜'],['fan','扇形'],['ransom','剪贴'],['tilt','斜叠'],['bookends','书挡'],['diamond','菱形']];
 const POSTERS=[['barreveal','色条揭幕'],['slamin','冲击'],['giant','巨字'],['boxed','方框印章'],['steps','逐级上升'],['editorial','杂志标题'],['splitscreen','分屏'],['band','横幅'],['typeon','英文打字'],['marquee','跑马灯'],['crescendo','渐强'],['sides','对列'],['highlighter','荧光笔'],['chapter','章节'],['rapid','快切']];
 const TRANSITIONS=[['pop','弹出'],['drop','落下'],['gravity','重力坠落'],['slam','横冲'],['zoom','推近'],['spin','旋转'],['fade','淡入'],['rise','升起'],['wipe','横向擦入'],['split','中分'],['iris','圆形展开'],['flip','翻牌'],['swing','开门'],['stretch','拉伸'],['squash','压扁'],['rubber','弹性'],['skew','倾斜滑入'],['fly','飞入'],['orbit','绕入'],['cascade','逐字落'],['wave','逐字浪'],['collide','碰撞']];
@@ -29,27 +42,32 @@ function pickOf(raw){
  const some=(list,prefix,all)=>{const on=list.filter(([id])=>raw[prefix+id]!==false).map(([id])=>id);return on.length===all?null:new Set(on)};
  return {comps:some(LAYOUTS,'c_',LAYOUTS.length),mgs:some(POSTERS,'p_',POSTERS.length),trans:some(TRANSITIONS,'t_',TRANSITIONS.length)};
 }
-const cameraGroup=(...matching)=>group('镜头',
- select('camera','镜头模式',[['follow','跟随唱词'],['stream','长运镜 · 一镜到底'],['auto','网页自动'],['tiktok','节奏推拉'],['subtle','轻微移动'],['off','固定']],'跟随唱词：每句都跟词。长运镜：在同一张画布上一直跟词，连续接句不重置镜头。网页自动 / 节奏推拉 / 轻微移动 / 固定：按网页原稿的镜头方式。句子之间的交接方式由下面的「句子转场」决定。'),
- select('transition','句子转场',[['none','直接切换'],['fade','淡出淡入'],['push','上推'],['zoom','推近']],'仅控制换句时的画面效果。跨句连续运镜请在镜头模式中选择「长运镜 · 一镜到底」。'),
- flag('inheritWord','跟随唱词 · 共词继承',true),
- knob('inheritChance','共词继承概率（%）',0,100,5,30),
- ...matching,
- knob('smooth','镜头平滑度（%）',0,100,5,50),
- select('direction','移镜方向',[['auto','自动转向'],['right','向右'],['down','向下'],['left','向左'],['up','向上']]),
- knob('travelMs','移镜时长上限（毫秒）',250,1200,50,750),knob('roll','移镜倾角（度）',0,18,1,6),
- knob('pullback','移镜拉远（%）',0,80,5,30),knob('trail','一镜到底 · 前句留影（%）',0,50,5,25),
- knob('trailMs','一镜到底 · 留影时长（毫秒，含退场）',0,5000,50,1000),
- select('trailExit','一镜到底 · 留影消失动画',[['fade','渐隐'],['blur','模糊渐隐'],['shrink','缩小渐隐'],['cut','直接消失']],'仅一镜到底生效。跟随唱词只保留继承的共词。时长从下一句起唱算起，设为 0 关闭留影。'),
- flag('waitEnd','等末音唱完再移镜（长运镜可延续至下句）',false),knob('camAmount','镜头移动强度（%）',0,100,5,65));
+const cameraGroup=matching=>[
+ ...group('镜头',
+  select('camera','镜头模式',[['follow','跟随唱词'],['stream','长运镜 · 一镜到底'],['auto','网页自动'],['tiktok','节奏推拉'],['subtle','轻微移动'],['off','固定']],'「跟随唱词」逐句跟拍，可继承共词。「一镜到底」连续跨句运镜，可保留前句留影。手动切换镜头请先选「自定义」预设。'),
+  select('transition','句子转场',[['none','直接切换'],['fade','淡出淡入'],['push','上推'],['zoom','推近']],'适用于所有镜头。仅控制新句入场，构图或进场预览时不生效。'),
+  note(knob('smooth','镜头平滑度（%）',0,100,5,50),'仅在「跟随唱词」和「一镜到底」生效。'),
+  note(knob('camAmount','镜头移动强度（%）',0,100,5,65),'「固定」镜头下不生效。'),
+  note(flag('recenter','句末镜头回正',false),'「跟随唱词」每句可回正。「一镜到底」仅在没有下一段时回正。其他镜头不生效。')),
+ ...group('跟随唱词 · 专属',
+  note(flag('inheritWord','共词继承',true),'仅在「跟随唱词」生效。「一镜到底」和单项预览不继承共词。'),
+  carryChance,matching),
+ ...group('一镜到底 · 专属',
+  note(select('direction','移镜方向',[['auto','自动转向'],['right','向右'],['down','向下'],['left','向左'],['up','向上']]),'仅在「一镜到底」生效。'),
+  note(knob('travelMs','移镜时长上限（毫秒）',250,1200,50,750),'仅在「一镜到底」生效。'),
+  note(knob('roll','移镜倾角（度）',0,18,1,6),'仅在「一镜到底」生效。'),
+  note(knob('pullback','移镜拉远（%）',0,80,5,30),'仅在「一镜到底」生效。'),
+  note(flag('waitEnd','等末音唱完再移镜',false),'仅在「一镜到底」生效。移镜可延续至下一句。'),
+  ...trailFields)
+];
 const soundGroup=()=>group('音乐与文字',
  knob('reactivity','音乐呼吸（%）',0,100,5,60),
- select('beatMode','鼓点动效',[['both','整体弹跳 + 字块抖动'],['bounce','整体弹跳'],['shake','字块抖动'],['off','关闭']]),
- knob('power','鼓点力度（%）',0,150,5,70),flag('flash','鼓点环境光',true),
+ ...beatFields,
  knob('fontScale','歌词字号倍率',.6,1.6,.05,1),{...knob('zoom','画布大小（%）',60,140,5,110),description:zh('跟随唱词和长运镜可以放大到 140%。其他模式按整屏排版，最多用到 100%。')},
- flag('translation','显示翻译',true),flag('showSong','显示歌名和歌手',false),
+ flag('translation','显示翻译',true),
+ {...flag('interludeInfo','间奏显示歌名和歌手',true),description:zh('仅在超过 10 秒的间奏中生效。构图或进场预览时不显示。')},
  flag('glow','当前唱词发光',true),
- flag('palette','跟随播放器主题色',false),flag('panel','副歌整屏换色',false));
+ flag('palette','跟随播放器主题色',false));
 const pickerGroups=()=>[
  ...group('文字构图 · 勾选要用的',...LAYOUTS.map(([id,label])=>flag('c_'+id,label,true))),
  ...group('动效海报 · 勾选要用的',...POSTERS.map(([id,label])=>flag('p_'+id,label,true))),
@@ -78,17 +96,16 @@ const settings=[
   knob('chaos','自动构图的混乱程度（%）',0,100,5,35),
   select('face','主字体',[['auto','跟随 Folia'],['f-cond','窄体'],['f-black','黑体'],['f-impact','粗冲击'],['f-serif','衬线斜体'],['f-mono','等宽']],'所有文字构图、动效海报和留影统一使用该字体，翻译不变。')),
 
- ...cameraGroup(select('inheritMatch','共词匹配范围',[['edges','优先句尾接句尾，其次句尾接句首'],['end','仅句尾接句尾'],['start','仅句尾接句首'],['any','任意位置（优先可见共词）']],'跟随唱词时，每对相邻歌词最多迁移一个共词。忽略大小写和首尾标点。任意位置优先选画面内的共词，同等条件优先句尾。屏外共词从对应边缘接回。')),
+ ...cameraGroup(select('inheritMatch','共词匹配范围',[['edges','优先句尾接句尾，其次句尾接句首'],['end','仅句尾接句尾'],['start','仅句尾接句首'],['any','任意位置（优先可见共词）']],'仅在「跟随唱词」开启共词继承时生效。每次最多继承一个词，忽略大小写和首尾标点。')),
  ...soundGroup(),
  ...group('精细控制',
   text('accentColor','强调色（如 #ff5679，留空跟随主题）',''),
   text('textColor','文字颜色（留空跟随主题）',''),
   text('subColor','翻译 / 歌名颜色（留空跟随文字颜色）',''),
   flag('upper','英文强制大写',false),
-  knob('glowScale','发光强度（%）',0,200,5,100),
-  knob('subScale','翻译字号（%）',50,200,5,100),
+  note(knob('glowScale','发光强度（%）',0,200,5,100),'仅调整文字构图的唱词发光，海报发光强度固定。'),
+  note(knob('subScale','翻译字号（%）',50,200,5,100),'仅在显示翻译时生效。'),
   knob('bottomInset','底部安全区（%）',0,25,1,0),
-  flag('recenter','句末镜头回正（关闭则停在最后唱到的词）',false),
   knob('stageX','歌词水平偏移（%）',-20,20,1,0),
   knob('stageY','歌词垂直偏移（%）',-20,20,1,0),
   knob('beatSens','鼓点灵敏度（%）',50,200,5,100)),
@@ -114,8 +131,9 @@ function mount(container,ctx,themeApi){
  sheet.textContent=styles+`
  .paper{position:absolute;inset:0;isolation:isolate;overflow:hidden;--accent:#ff4d6d;--text:#f4f1ea;color:var(--text);font:normal 16px sans-serif;direction:ltr}
  *{margin:0;padding:0;box-sizing:border-box}
- #stage,#mgl,#mgpan,#rig,#plane,#memory,#beat{position:absolute;inset:0}
- #plane,#beat{transform-origin:center}
+ #stage,#mgl,#rig,#plane,#memory,#beat,#breakFrame{position:absolute;inset:0}
+ #breakFrame{z-index:2}
+ #rig,#plane,#beat{transform-origin:center}
  .tracking .cam{animation:none}
  .tracking #mgl{contain:none;overflow:visible}
  .tracking #rig{clip-path:inset(0 0 var(--reserve,0px) 0)}
@@ -123,10 +141,15 @@ function mount(container,ctx,themeApi){
  .tracking #memory{z-index:0}.tracking #beat{z-index:1}
  .tracking #memory :is(.mgcur,.ghost){visibility:hidden}
  #translation{position:absolute;bottom:3%;left:7%;width:86%;text-align:center;font:italic 500 var(--sub) Georgia,'Microsoft YaHei',serif;line-height:1.25;text-wrap:balance;overflow:hidden;max-height:2.55em;text-shadow:0 2px 10px #0008}
- .hasInfo #translation{left:26%;width:62%}
- #songInfo{position:absolute;left:3%;bottom:3%;width:21%;font:600 var(--sub)/1.35 'Microsoft YaHei UI',sans-serif;text-shadow:0 2px 10px #0008}
- #songInfo>*{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#songInfo small{display:block;font-size:.7em;font-weight:400;opacity:.72;letter-spacing:.06em}
- .mgLight :is(#translation,#songInfo){color:#13131b;text-shadow:none}
+ .breakInfo{position:absolute;top:49%;left:9%;width:82%;transform:translateY(-50%);text-align:center;font:750 1em/1.18 var(--lyricFamily);text-shadow:0 .025em .12em #0005}
+ .breakInfo.wideBeat{left:12%;width:76%}
+ .day .breakInfo{text-shadow:none}
+ .breakInfo>*{overflow-wrap:anywhere;text-wrap:balance}
+ .breakInfo small{display:block;margin-top:.9em;font-size:max(12px,.38em);font-weight:650;line-height:1.36;opacity:.78}
+ .breakInfo.compact>*{display:-webkit-box;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:4}
+ .breakInfo.compact small{-webkit-line-clamp:2}
+ .breakInfo>:empty{display:none}
+ .breakInfo>div{color:var(--text)}
  .still *{transition:none!important;animation:none!important}.still .on{clip-path:none!important}.still .l{translate:none!important;rotate:none!important;scale:1!important;opacity:1!important}
  .fixed .cam,#memory .cam{animation:none}
  .ws.hot:not(.ghost .ws){color:var(--accent);-webkit-text-stroke-color:var(--accent)}.acc .ws.hot{color:var(--text)}
@@ -140,13 +163,18 @@ function mount(container,ctx,themeApi){
  const $=id=>shadow.getElementById(id);
  function add(id,parent=root,tag='div'){const e=document.createElement(tag);e.id=id;parent.appendChild(e);return e}
  const light=add('light',root,'canvas');light.width=light.height=256;
- add('mgpan');const rig=add('rig'),plane=add('plane',rig),memory=add('memory',plane),beat=add('beat',plane),stage=add('stage',beat);add('mgl',beat);add('mgtop');
- const sub=add('translation'),info=add('songInfo');memory.setAttribute('aria-hidden','true');
+ const rig=add('rig'),plane=add('plane',rig),memory=add('memory',plane),beat=add('beat',plane),stage=add('stage',beat);add('mgl',beat);
+ const sub=add('translation'),breakFrame=add('breakFrame',plane),info=add('songInfo',breakFrame);
+ info.className='breakInfo';info.hidden=true;memory.setAttribute('aria-hidden','true');
  let W=1,H=1,position=0,dead=false,raf=null,epoch=0,lastTime,stamp,paused=false,config='',dirty=true,opts=defaults;
- const S={idx:-99,cur:null,lines:[],title:String(ctx.song?.name||ctx.seed||''),artist:(Array.isArray(ctx.song?.artists)?ctx.song.artists:[]).map(a=>a.name||a).join(' / '),playing:false,react:.6,camAmt:65,flashes:true};
- add('songTitle',info).textContent=ctx.song?.name||'';add('singer',info,'small').textContent=S.artist;
+ const song=ctx.song||{},clock=ctx.lyricTime||ctx.currentTime;
+ const songTitle=String(song.name||song.title||'').trim();
+ const artist=(Array.isArray(song.artists)?song.artists:[song.artist]).map(a=>typeof a==='string'?a.trim():a?.name).filter(Boolean).join(' / ');
+ const S={idx:-99,cur:null,lines:[],title:songTitle||String(ctx.seed||''),artist,playing:false,react:.6,camAmt:65,flashes:true};
+ const titleEl=add('songTitle',info),singerEl=add('singer',info,'small');
+ const titleBeat={spans:[{el:titleEl},{el:singerEl}],shaking:false};
  const pos=()=>position,sectionChange=sec=>{S.sec=sec};
- const AU={low:0,mid:0,vocal:0,dist:0,lastKick:-1000,ev:{kick:0,drop:0,hat:0}};
+ const AU={low:0,mid:0,vocal:0,dist:0,ev:{kick:0,drop:0,hat:0}};
  const deferred=new Set();let playMs=0;
  function later(fn,ms){if(!dead)deferred.add({fn,due:playMs+ms})}
  function afterTurn(fn){const v=epoch;queueMicrotask(()=>{if(!dead&&v===epoch)fn()})}
@@ -949,8 +977,8 @@ function retire(c){
    layoutFor() picks them like any other layout; this engine draws them in its own layer (#mgl, same area and
    section region as the kinetic text). The rest of the wallpaper sees a small stand-in object (S.cur.mg), so clock,
    song card, self-heal and sync keep working. Transforms + opacity only. */
-const MG={on:true,n:0,dir:1,last:[],outgoing:null,panel:'none',panelEl:null,prevRapid:false,chorusN:0,verseN:0,inChorus:false,afterBreak:true,song:''};
-const MGL=$('mgl'),MGPAN=$('mgpan'),MGTOP=$('mgtop');
+const MG={on:true,dir:1,last:[],outgoing:null,prevRapid:false,chorusN:0,verseN:0,inChorus:false,afterBreak:true,song:''};
+const MGL=$('mgl');
 const MG_LH={'mg-big':.9,'mg-blk':.98,'mg-mono':1.3,'mg-mono2':1.3};
 const mgC=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),mgOX=x=>x>=1?1:1-Math.pow(2,-10*x),
   mgBack=x=>{const c=1.4,c3=c+1;return 1+c3*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
@@ -958,12 +986,7 @@ const MG_STOP=new Set('a an the and or but to of in on at for with my your our h
 function mgDiv(cls,css,parent){const d=document.createElement('div');d.className=cls;if(css)d.style.cssText=css;if(parent)parent.appendChild(d);return d}
 function mgRand(seed){let s=(seed>>>0)||1;return()=>{s=(s*16807)%2147483647;return s/2147483647}}
 function mgHash(t){let h=7;for(const ch of String(t))h=(h*31+ch.codePointAt(0))>>>0;return h}
-// colours for the current panel
-function mgInk(panel){
-  if(panel==='accent')return{text:'#0b0b0d',key:'#f4f1ea',bar:'#0b0b0d',line:'#0b0b0d',soft:'rgba(11,11,13,.55)',hl:'#f4f1ea',box:'#0b0b0d',boxText:'#f4f1ea'};
-  if(panel==='paper')return{text:'#0b0b0d',key:'var(--accent)',bar:'var(--accent)',line:'#0b0b0d',soft:'rgba(11,11,13,.5)',hl:'var(--accent)',box:'#0b0b0d',boxText:'#efece6'};
-  return{text:'var(--text)',key:'var(--accent)',bar:'var(--accent)',line:'var(--text)',soft:'rgba(244,241,234,.5)',hl:'var(--accent)',box:'var(--text)',boxText:'#0b0b0d'};
-}
+  const posterInk={text:'var(--text)',key:'var(--accent)',bar:'var(--accent)',line:'var(--text)',soft:'rgba(244,241,234,.5)',hl:'var(--accent)',box:'var(--text)',boxText:'#0b0b0d'};
 // safe area: keeps clear of the song card at the bottom-left
 function mgSafe(){const w=W,h=H;let bot=h*Math.max(.3,.88-(S.tracking?0:inset()));const inf=$('info');
   try{if(S.showInfo&&inf&&inf.offsetParent){const r=inf.getBoundingClientRect(),m=MGL.getBoundingClientRect(),sx=m.width/Math.max(1,w);
@@ -1164,23 +1187,11 @@ function mgPick(c,rnd){
   const fresh=pool.filter(x=>!MG.last.includes(x));const p=(fresh.length?fresh:pool);
   return p[Math.floor(rnd()*p.length)];
 }
-function mgSetPanel(kind,delayMs){
-  const col=kind==='accent'?'var(--accent)':kind==='paper'?'#efece6':'transparent';
-  const go=()=>{
-    // one panel per screen (not the whole canvas), so a multi-monitor desk gets the takeover on every monitor and nothing in the gaps
-    const scr=(S.screens&&S.screens.length?S.screens:[{x:0,y:0,w:W,h:H}]);
-    if(MGPAN.querySelectorAll('.mgp').length!==scr.length||MGPAN.dataset.k!==JSON.stringify(scr)){MGPAN.innerHTML='';MGPAN.dataset.k=JSON.stringify(scr);
-      for(const r of scr)mgDiv('mgp','left:'+r.x+'px;top:'+r.y+'px;width:'+r.w+'px;height:'+r.h+'px',MGPAN)}
-    for(const p of MGPAN.querySelectorAll('.mgp'))p.style.background=col;
-    root.classList.toggle('mgLight',kind==='accent'||kind==='paper');root.classList.toggle('mgAcc',kind==='accent');root.classList.toggle('mgPaper',kind==='paper')};
-  MG.panel=kind;if(delayMs)later(()=>{if(MG.panel===kind)go()},delayMs);else go();
-}
 // ---------- transitions (time-based, short) ----------
 function mgGone(el,ms){later(()=>{try{el.remove()}catch(e){}},ms)}
 function mgTransition(kind,old,nu){
   const d=MG.dir,X=W,Y=H;const ez='cubic-bezier(.7,0,.84,0)',eo='cubic-bezier(.16,1,.3,1)';
   const A=(el,kf,o)=>{try{return el.animate(kf,o)}catch(e){return null}};
-  const wipeCol=MG.panel==='accent'?'#0b0b0d':'var(--accent)';
   if(old){
     if(kind==='cut'){if(MG.hold){MG.hold.el.remove();MG.hold=null}if(MG.cutUntil!=null)MG.hold={el:old,until:MG.cutUntil};else old.remove()}
     else if(kind==='fade'){A(old,[{opacity:1},{opacity:0}],{duration:160,fill:'forwards'});mgGone(old,180)}
@@ -1190,7 +1201,6 @@ function mgTransition(kind,old,nu){
     else if(kind==='split'){const a=old.cloneNode(true),b=old.cloneNode(true);a.style.clipPath='inset(0 0 50% 0)';b.style.clipPath='inset(50% 0 0 0)';MGL.appendChild(a);MGL.appendChild(b);old.remove();
       A(a,[{transform:'translateX(0)'},{transform:`translateX(${-X*1.05}px)`}],{duration:280,easing:ez,fill:'forwards'});A(b,[{transform:'translateX(0)'},{transform:`translateX(${X*1.05}px)`}],{duration:280,easing:ez,fill:'forwards'});mgGone(a,300);mgGone(b,300)}
     else if(kind==='squash'){old.style.transformOrigin='50% 50%';A(old,[{transform:'scaleY(1)',opacity:1},{transform:'scaleY(.012)',opacity:1,offset:.85},{transform:'scaleY(.012)',opacity:0}],{duration:240,easing:ez,fill:'forwards'});mgGone(old,260)}
-    else if(kind==='wipe'||kind==='flashwipe'||kind==='stripes'){mgGone(old,280)}
     else if(kind==='iris'){A(old,[{opacity:1},{opacity:0}],{duration:160,fill:'forwards'});mgGone(old,180)}
     else{A(old,[{opacity:1},{opacity:0}],{duration:160,fill:'forwards'});mgGone(old,180)}
   }
@@ -1200,34 +1210,21 @@ function mgTransition(kind,old,nu){
   else if(kind==='zoom'){nu.style.transformOrigin='50% 50%';A(nu,[{transform:'scale(.82)',opacity:0},{transform:'scale(1)',opacity:1}],{duration:420,delay:120,easing:eo,fill:'backwards'})}
   else if(kind==='squash'){nu.style.transformOrigin='50% 50%';A(nu,[{transform:'scaleY(.012)',opacity:0},{transform:'scaleY(.012)',opacity:1,offset:.01},{transform:'scaleY(1)',opacity:1}],{duration:320,delay:240,easing:eo,fill:'backwards'})}
   else if(kind==='iris')A(nu,[{clipPath:'circle(0% at 50% 50%)'},{clipPath:'circle(75% at 50% 50%)'}],{duration:480,easing:eo});
-  else if(kind==='wipe'||kind==='flashwipe'){
-    const blk=mgDiv('mgwipe','background:'+wipeCol,MGL);
-    A(blk,[{transform:`translateX(${-d*102}%)`},{transform:'translateX(0)',offset:.5},{transform:`translateX(${d*102}%)`}],{duration:560,easing:'cubic-bezier(.65,0,.35,1)',fill:'forwards'});mgGone(blk,580);
-    A(nu,[{opacity:0},{opacity:0,offset:.49},{opacity:1,offset:.5},{opacity:1}],{duration:560});
-    if(kind==='flashwipe'&&!S.low&&S.flashes!==false){const fl=mgDiv('mgflash','',MGL);A(fl,[{opacity:0},{opacity:0,offset:.47},{opacity:.85,offset:.5},{opacity:0}],{duration:760,fill:'forwards'});mgGone(fl,780)}}
-  else if(kind==='stripes'){
-    for(let k=0;k<5;k++){const b=mgDiv('mgwipe','background:'+(k%2?'var(--text)':wipeCol)+';top:'+(k*20)+'%;height:20.5%',MGL);
-      A(b,[{transform:`translateX(${-d*102}%)`},{transform:'translateX(0)',offset:.5},{transform:`translateX(${d*102}%)`}],{duration:520,delay:k*35,easing:'cubic-bezier(.65,0,.35,1)',fill:'both'});mgGone(b,700)}
-    A(nu,[{opacity:0},{opacity:0,offset:.55},{opacity:1,offset:.56},{opacity:1}],{duration:600});}
   else if(kind==='split')A(nu,[{opacity:0},{opacity:1}],{duration:260,delay:120,fill:'backwards'});
   else if(kind==='cut'){}
   else A(nu,[{opacity:0},{opacity:1}],{duration:240,fill:'backwards'});
 }
-const MG_EXIT={cut:0,fade:.18,push:.26,slideup:.26,zoom:.24,split:.3,squash:.26,wipe:.3,flashwipe:.3,stripes:.33,iris:.18};
+const MG_EXIT={cut:0,fade:.18,push:.26,slideup:.26,zoom:.24,split:.3,squash:.26,iris:.18};
 function mgPickTrans(c){
   if(c.rapid||MG.prevRapid)return'cut';
   const calm=c.calm||['smooth','fade','iris','wave','orbit'].includes(S.theme);
   if(S.low)return'fade';
-  if(c.secChange)return c.chorusStart?(S.flashes===false?'stripes':(c.rnd()<.6?'flashwipe':'stripes')):(calm?'slideup':['squash','split','slideup'][MG.n%3]);
-  const opts=(calm?['fade','slideup','zoom']:['push','push','fade','squash','split','zoom','slideup','iris','stripes']).filter(x=>x!==MG.lastTrans);
+  const opts=(calm?['fade','slideup','zoom']:['push','push','fade','squash','split','zoom','slideup','iris']).filter(x=>x!==MG.lastTrans);
   return opts[Math.floor(c.rnd()*opts.length)];
 }
-// ---------- sections (both looks): verses keep the background, a chorus can take over every screen ----------
 function mgSection(i){
   const L=i>=0?S.lines[i]:null;
-  if(MG.song!==S.title||MG.nLines!==S.lines.length){MG.song=S.title;MG.nLines=S.lines.length;MG.chorusN=0;MG.verseN=0;MG.inChorus=false;MG.afterBreak=true;MG.panelRun=false;
-    // songs where most lines repeat (chant/rap hooks everywhere): no colour takeover, or the whole song would be one flat colour
-    const tl=S.lines.filter(l=>l.text);MG.chFrac=tl.length?tl.filter(l=>l.chorus).length/tl.length:0;
+  if(MG.song!==S.title||MG.nLines!==S.lines.length){MG.song=S.title;MG.nLines=S.lines.length;MG.chorusN=0;MG.verseN=0;MG.inChorus=false;MG.afterBreak=true;
     // steady sections: one odd line inside a chorus keeps the chorus going, a chorus of a single line doesn't count
     const c=S.lines.map(l=>!!(l&&l.text&&l.chorus)),n=c.length,tx=k=>!!(S.lines[k]&&S.lines[k].text);
     for(let k=1;k<n-1;k++)if(!c[k]&&tx(k)&&c[k-1]&&c[k+1])c[k]=true;
@@ -1236,58 +1233,14 @@ function mgSection(i){
   const isCh=!!(L&&MG.chS&&MG.chS[i]),chorusStart=isCh&&!MG.inChorus,chorusEnd=!isCh&&MG.inChorus;
   if(chorusStart)MG.chorusN++;if(!isCh&&(chorusEnd||MG.afterBreak))MG.verseN++;
   const secChange=chorusStart||chorusEnd||MG.afterBreak;MG.inChorus=isCh;MG.afterBreak=false;
-  // chorus = colour takeover on every monitor (not in chant/hook-everywhere songs, not with the Echo side screen)
-  if(chorusStart)MG.panelRun=S.choreo&&S.chorusBg!==false&&MG.chFrac<=.75;if(!isCh)MG.panelRun=false;
   const label=chorusStart?'副歌 '+String(MG.chorusN).padStart(2,'0'):secChange?'主歌 '+String(MG.verseN).padStart(2,'0'):'';
-  return{L,isCh,chorusStart,secChange:secChange&&i>0,label,panel:MG.panelRun?(MG.chorusN%2?'accent':'paper'):'none'};
+  return{L,isCh,label};
 }
-// background sweep across every detected monitor (full screen, not just the lyric area) at section changes
-function mgBgSweep(toPanel){if(S.tracking)return 0;
-  if(S.low){return 0}
-  const scr=(S.screens&&S.screens.length?S.screens:[{x:0,y:0,w:W,h:H}]).slice().sort((p,q)=>p.x-q.x||p.y-q.y);
-  // every kind covers the screen fully at the half-way point (~300 ms) and is gone by ~650 ms
-  const kinds=['wipe','grid','stripes','slash','doubleWipe','blinds','bars','doors','tiles'];
-  const kind=kinds[(MG.chorusN*5+MG.verseN*3+(MG.brkN||0))%kinds.length];MG.dir=-MG.dir||1;const d=MG.dir;
-  const col=toPanel==='paper'?'#efece6':'var(--accent)',col2=toPanel==='paper'?'var(--accent)':'#0b0b0d';
-  const A=(el,kf,o)=>{try{el.animate(kf,Object.assign({fill:'both',easing:'cubic-bezier(.65,0,.35,1)'},o))}catch(e){}};
-  const thru=(ax,from,to)=>[{transform:`translate${ax}(${from}%)`},{transform:`translate${ax}(0)`,offset:.5},{transform:`translate${ax}(${to}%)`}];
-  // monitors sweep one after another in the direction of travel, so it reads as one move across the whole desk
-  const stag=Math.min(70,240/scr.length),order=d>0?scr:scr.slice().reverse();let maxD=0;
-  order.forEach((r,si)=>{const D=si*stag;maxD=Math.max(maxD,D);
-    const box=mgDiv('mgsw','left:'+r.x+'px;top:'+r.y+'px;width:'+r.w+'px;height:'+r.h+'px;position:absolute;overflow:hidden',MGTOP);
-    const blk=(css,c)=>mgDiv('mgwipe','background:'+(c||col)+';'+(css||''),box);
-    if(kind==='wipe'){A(blk(),thru('X',-d*102,d*102),{duration:620,delay:D})}
-    else if(kind==='doubleWipe'){A(blk('',col2),thru('X',-d*102,d*102),{duration:640,delay:D+60});A(blk(),thru('X',-d*102,d*102),{duration:600,delay:D})}
-    else if(kind==='stripes'){for(let k=0;k<5;k++)A(blk('top:'+(k*20)+'%;height:20.5%',k%2?col2:col),thru('X',-d*102,d*102),{duration:560,delay:D+k*40})}
-    else if(kind==='bars'){for(let k=0;k<4;k++)A(blk('left:'+(k*25)+'%;width:25.5%',k%2?col2:col),thru('Y',-d*102,d*102),{duration:560,delay:D+k*45})}
-    else if(kind==='slash'){const b=blk('left:-40%;width:180%;transform-origin:50% 50%');
-      A(b,[{transform:`translateX(${-d*110}%) skewX(${-d*24}deg)`},{transform:`translateX(0) skewX(${-d*24}deg)`,offset:.5},{transform:`translateX(${d*110}%) skewX(${-d*24}deg)`}],{duration:660,delay:D})}
-    else if(kind==='doors'){const L=blk('width:50.5%'),R=blk('left:49.5%;width:50.5%',col);
-      A(L,[{transform:'translateX(-101%)'},{transform:'translateX(0)',offset:.5},{transform:'translateY(0)',offset:.62},{transform:'translateY(-101%)'}],{duration:660,delay:D});
-      A(R,[{transform:'translateX(101%)'},{transform:'translateX(0)',offset:.5},{transform:'translateY(0)',offset:.62},{transform:'translateY(101%)'}],{duration:660,delay:D})}
-    else if(kind==='blinds'){const n=8;for(let k=0;k<n;k++){const b=blk('left:'+(k*100/n)+'%;width:'+(100/n+.6)+'%;transform-origin:'+(d>0?'0':'100%')+' 50%');
-      const kk=d>0?k:n-1-k;A(b,[{transform:'scaleX(0)'},{transform:'scaleX(1)',offset:.5},{transform:'scaleX(1)',offset:.55},{transform:'scaleX(0)'}],{duration:600,delay:D+kk*18})}}
-    else if(kind==='grid'||kind==='tiles'){const cols=r.w>r.h*1.3?6:3,rows=r.w>r.h*1.3?3:6;
-      for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){const b=blk('left:'+(x*100/cols)+'%;top:'+(y*100/rows)+'%;width:'+(100/cols+.4)+'%;height:'+(100/rows+.4)+'%',kind==='tiles'&&(x+y)%2?col2:col);
-        const o=(d>0?x:cols-1-x)+y,st=o*22;
-        A(b,kind==='grid'?[{transform:'scale(0)'},{transform:'scale(1)',offset:.5},{transform:'scale(1)',offset:.56},{transform:'scale(0)'}]
-                         :[{transform:'rotate(90deg) scale(0)'},{transform:'rotate(0) scale(1)',offset:.5},{transform:'rotate(0) scale(1)',offset:.56},{transform:'rotate(-90deg) scale(0)'}],{duration:560,delay:D+st})}
-      maxD=Math.max(maxD,D+(cols+rows-2)*22-120)}
-    mgGone(box,1100+D)});
-  MG.lastSweep=kind;MG.sweeps=(MG.sweeps||0)+1;
-  const cover=300+Math.max(0,maxD);
-  // once every screen is covered, whatever is left of the old line goes (no old text peeking out after it passes)
-  later(()=>{const keep=S.cur;try{for(const g of stage.querySelectorAll('.grp'))if(!keep||g!==keep.g){g.style.transition='none';g.style.opacity=0;later(()=>{try{g.remove()}catch(e){}},30)}
-    for(const g of MGL.querySelectorAll('.mgs'))if(!keep||g!==keep.g)g.remove()}catch(e){}},cover-10);
-  return cover}   // the panel colour swaps when the sweep covers the screens
-// ---------- entry points (called from showLine / showBreak / retire / frame) ----------
 function mgRetire(c){const sh=c.shot;if(!sh||!sh.el.isConnected)return;MG.outgoing=sh;
   afterTurn(()=>{if(MG.outgoing===sh){MG.outgoing=null;try{sh.el.animate([{opacity:1},{opacity:0}],{duration:120,fill:'forwards'})}catch(e){}mgGone(sh.el,140)}})}
 // the kinetic line that was on screen leaves quickly when a shot takes over
 function mgKineticOut(){let n=0;for(const g of stage.querySelectorAll('.grp')){if(g.dataset.mgOut)continue;g.dataset.mgOut=1;n++;
   try{g.animate([{opacity:getComputedStyle(g).opacity},{opacity:0}],{duration:140,fill:'forwards'})}catch(e){g.style.opacity=0}later(()=>{try{g.remove()}catch(e){}},170)}MG.kinOut=n>0}
-// a kinetic line: only keeps the section/panel state in step (kinetic text is re-inked by CSS on a coloured panel)
-function mgKinetic(sec){root.classList.remove('mgShot');const sw=sec.secChange&&sec.panel!==MG.panel?mgBgSweep(sec.panel):0;if(sec.panel!==MG.panel)mgSetPanel(sec.panel,sw||(MG.outgoing?220:0))}
 function mgShow(i,words,times,t0,nextT,text,sec,forced){
   const L=sec.L;
   const n=words.length,dur=Math.max(.2,(nextT||t0+4)-t0),wps=n/Math.max(.35,dur);
@@ -1297,22 +1250,20 @@ function mgShow(i,words,times,t0,nextT,text,sec,forced){
   // key word: the longest meaningful word (song title words win)
   const tw=new Set(String(S.title||'').toLowerCase().split(/\s+/));let key=0,kb=-1;
   words.forEach((w,k)=>{const lw=w.toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');let sc=lw.length+(MG_STOP.has(lw)?-6:0)+(tw.has(lw)?4:0);if(sc>kb){kb=sc;key=k}});
-  const panel=sec.panel,ink=mgInk(panel);
+  const ink=posterInk;
   const calm=(L&&L.sec&&L.sec.type==='bridge')||(S.moodOn&&S.mood&&S.mood.intensity<.33)||S.theme==='smooth';
   const c={words,times:times.map(t=>t<-1e8?-1e9:t),t0,dur,n,key,ink,box:mgBox(),rtl,cjk,rapid,instant,chorus:sec.isCh,calm,label:S.choreo?sec.label:'',text,
-    secChange:sec.secChange,chorusStart:sec.chorusStart,rnd,k:S.lineCtx&&S.lineCtx.k,split:!rtl&&n<=2&&[...words.join('')].length<=14};
+    rnd,k:S.lineCtx&&S.lineCtx.k,split:!rtl&&n<=2&&[...words.join('')].length<=14};
   const type=forced&&MG_SHOTS[forced]?forced:mgPick(c,rnd);
-  const el=mgDiv('mgs','',MGL),sh={el,items:[],deco:[],type,t0,drift:0};root.classList.add('mgShot');
+  const el=mgDiv('mgs','',MGL),sh={el,items:[],deco:[],type,t0,drift:0};
   try{MG_SHOTS[type](sh,c)}catch(e){el.innerHTML='';sh.items=[];sh.deco=[];MG_SHOTS.rapid(sh,{...c,instant:true})}
   const trans=S.tracking?'cut':MG.outgoing?mgPickTrans(c):(S.low?'fade':['fade','zoom','slideup'][Math.floor(rnd()*3)]);
   // a hard cut keeps the old line until the new first word lands (song time), so fast verses never flash an empty screen
   MG.cutUntil=trans==='cut'?Math.min(pos()+.8,(c.instant?t0:Math.min(...c.times.filter(x=>x>-1e8),t0+9))):null;
-  const sw=sec.secChange&&panel!==MG.panel?mgBgSweep(panel):0;
-  if(panel!==MG.panel)mgSetPanel(panel,sw||(trans==='wipe'||trans==='flashwipe'||trans==='stripes'?280:0));
   // new words never appear while the previous line is still leaving (no collisions)
   sh.floor=trans==='cut'&&MG.cutUntil!=null&&MG.outgoing?MG.cutUntil+.005:pos()+(MG.outgoing?MG_EXIT[trans]??.2:MG.kinOut?.16:0);MG.kinOut=false;
   mgTransition(trans,MG.outgoing&&MG.outgoing.el,el);MG.outgoing=null;
-  MG.lastTrans=trans;MG.prevRapid=rapid;MG.last=[type,MG.last[0]].filter(Boolean);MG.n++;MG.lastType=type;
+  MG.lastTrans=trans;MG.prevRapid=rapid;MG.last=[type,MG.last[0]].filter(Boolean);MG.lastType=type;
   if(rnd()<.3&&!rapid)MG.dir=-MG.dir;
   if(L&&S.lineCtx&&S.lineCtx.adlib&&!rapid){const a=mgItem(sh,'('+S.lineCtx.adlib+')',0,c.box.y,Math.max(12,H*.024),'mg-mono',{color:ink.soft,t:t0+.4,kind:'side',dir:-1,keep:true});a.m.style.left=(c.box.x+c.box.w-a.w)+'px'}
   return{mg:true,shot:sh,U:[],spans:[],P:[],g:el,noHot:true,noCanvas:true};
@@ -1368,7 +1319,6 @@ function showLine(i){
     const gapAfter=!next||!next.text||next.t-L.t>4.5;
     let st=i;while(st>0&&S.lines[st-1].text&&S.lines[st].t-S.lines[st-1].t<=3.2)st--;
     S.lineCtx={i,first:gapBefore&&!gapAfter,last:gapAfter&&!gapBefore,k:i-st,dur:next?next.t-L.t:0,chorus:!!L.chorus,rep:L.rep||0,adlib:L.adlib||null,adlibOnly:!!L.adlibOnly,text:L.text};
-    if(!L.text){S.region=null;showBreak(t0);return}
     if(S.choreo&&L.sec){const k0=S.sec&&(S.sec.type+S.sec.num),k1=L.sec.type+L.sec.num;if(k0!==k1)sectionChange(L.sec);else S.sec=L.sec;S.region=regionRect()}
     else{S.sec=null;S.region=null}
     words=L.groups;
@@ -1382,7 +1332,7 @@ function showLine(i){
     if(S.kindAt&&S.kindSong===S.title)S.kindAt[i]=lay&&MGLAY[lay]?'m':'k';
     if(lay&&MGLAY[lay]){S.prevLay=lay;S.lastComp=lay;if(streamOn())try{streamClear()}catch(e){}if(journey())try{canvasClear()}catch(e){}mgKineticOut();
       S.cur=posterShow(i,words,times,t0,nT,S.lines[i].text,sec,MGLAY[lay]);return}
-    mgKinetic(sec)}
+  }
   S.carryFrom=S.carryFrom||null;
   // a line repeated straight after itself (or mostly the same words) gets a fresh look instead of words sliding in place
   if(S.carryFrom&&i>0&&S.lines[i-1]&&S.lines[i-1].text){const k=t=>t.toLowerCase().replace(/[^\p{L}\p{N} ]/gu,'').split(/\s+/).filter(Boolean),
@@ -1390,16 +1340,6 @@ function showLine(i){
   S.cur=build(words,times,t0,i>=0&&S.lines[i+1]?S.lines[i+1].t-t0:S.lines[i].end-t0);S.carryFrom=null;
   if(prevC&&prevC.mg)S.cur.prevEl=prevC.shot&&prevC.shot.el;
   
-}
-function showBreak(t0){
-  MG.afterBreak=true;MG.brkN=(MG.brkN||0)+1;MG.inChorus=false;MG.panelRun=false;
-  root.classList.remove('mgShot');if(MG.panel!=='none')mgSetPanel('none',mgBgSweep('none')||0);
-  const words=[S.title||'♪',S.artist||''].filter(Boolean);S.lineCtx={k:0};
-  const units=inScreen(S.scene,()=>{const f='f-serif',m=measure(words[0],f),fs=Math.min(100*W*.5/m.w,H*.16),th=m.h*fs/100;
-    const us=[{ids:[0],font:f,fs,x:W/2,y:H*.48,r:0,mods:'ghost',op:.7,from:{x:W/2,y:H*.5,r:0,s:1}}];
-    if(words[1]){const mf=Math.min(H*.03,100*W*.4/measure(words[1],'f-mono').w);us.push({ids:[1],font:'f-mono',fs:mf,x:W/2,y:H*.48+th/2+mf*1.6,r:0,mods:'',op:.6,from:{x:W/2,y:H*.5+th,r:0,s:1}})}
-    return us});
-  const th0=S.theme;S.theme='fade';S.cur=build(words,words.map(()=>-1e9),t0,0,units);S.theme=th0;S.cur.noHot=true;S.cur.isBreak=true;
 }
 S.choreo=true;S.sec=null;S.region=null;
 const SCENES={
@@ -1780,9 +1720,9 @@ function runFx(now){
   const ev=AU.ev;
   // base glow: bass breathes it, heavy/distorted sections push it brighter
   const heat=Math.min(1,AU.dist*1.6);
-  const scf=sceneOf(),chorusBoost=S.lineCtx&&S.lineCtx.chorus?.12:0,brk=S.cur&&S.cur.isBreak?-.05:0,lm=scf?scf.light:1;
+  const scf=sceneOf(),chorusBoost=S.lineCtx&&S.lineCtx.chorus?.12:0,lm=scf?scf.light:1;
   // 'Light bursts + swells' off: the light stays steady (no bass breathing, kick swells or bursts)
-  const base=S.flashes===false?Math.max(.06,.18*lm).toFixed(2):Math.min(1,Math.max(.06,(.18+AU.low*AU.low*.35*R+heat*.3*R+chorusBoost*R+brk)*lm)).toFixed(2);
+  const base=S.flashes===false?Math.max(.06,.18*lm).toFixed(2):Math.min(1,Math.max(.06,(.18+AU.low*AU.low*.35*R+heat*.3*R+chorusBoost*R)*lm)).toFixed(2);
   if(base!==S.fxBase){S.fxBase=base;if(!S.fxAnim)L.style.opacity=base}
   // bg also lifts a little with bass/heat
   const bg=Math.min(1,(.42+AU.low*.25*R+heat*.2*R)*(scf?scf.bg:1)).toFixed(2);if(bg!==S.fxBg){S.fxBg=bg;}
@@ -1801,7 +1741,7 @@ function runFx(now){
  function tick(p,now,settle){
    const c=S.cur;if(!c)return;
   if(c.mg){mgTick(p,now);return}
-  const kickNow=S.moodOn&&now-AU.lastKick<40;
+  const kickNow=S.moodOn&&now-wordBeat.last<40;
   // no two lines on top of each other: when the new words are due (and every 100 ms after), anything left over where they land clears quickly
   if(!S.tracking&&(!c.handed||now-(c.lastClash||0)>(now-(c.handT||0)<700?0:100))){let due=false;for(const u of c.U){if(u.lead==null)u.lead=entryLead(u);if(!u.deco&&(u.on||p+u.lead>=u.t)){due=true;break}}
     if(due){const first=!c.handed;if(first)c.handT=now;c.handed=true;c.lastClash=now;try{if(clearClashes(c,first)&&first)c.holdUntil=now+130}catch(e){}}}
@@ -1977,13 +1917,14 @@ function runFx(now){
    const start=Math.min(T,Math.max(T-d*.56,earliest));
    const span=Math.max(.04,(S.lines[n.next]?.t??n.end)-T),gap=Math.max(.04,(n.wt[1]??T+span)-T);
    const end=T+Math.min(span*.44,Math.max(.16,gap*.83),d-(T-start));
-   const dir=opts.direction==='auto'?path[(S.idx+routeSeed)%path.length]:opts.direction;
+   const index=r.interlude?r.line.next:S.idx;
+   const dir=opts.direction==='auto'?path[(index+routeSeed)%path.length]:opts.direction;
    const [x,y]=sides[dir],v=focusAt(r,start),extent=x?W:r.height;
    const remaining=x?x*((x>0?r.x1:r.x0)+r.ox-v.x):y*((y>0?r.y1:r.y0)+r.oy-v.y);
    // 尾音紧贴下句时缩短横移距离，剩余行程在新句开头完成，而不是硬切。
    const at=ease((T-start)/(end-start));
    const dist=Math.min(extent*1.03,Math.max(extent*.59,remaining+extent*.41),extent*.38/Math.max(.01,1-at));
-   const sign=hashStr(S.title+'|turn|'+S.idx)%2?1:-1;
+   const sign=hashStr(S.title+'|turn|'+index)%2?1:-1;
    return {start,T,end,v,x,y,sign,tx:v.x+x*dist,ty:v.y+y*dist};
  }
  function onMove(m,p,r){
@@ -2037,10 +1978,24 @@ function runFx(now){
    // 避免原稿再做一次退场、补字、清屏或转场。
    S.cur=null;deferred.clear();epoch++;MG.hold=MG.outgoing=null;MG.kinOut=false;
  }
+ // 间奏与唱词共用画布、接镜曲线和相机平滑。歌名和歌手使用同一个居中取景点。
+ function startBreakTrack(line){
+   const incoming=track?.outgoing,cx=W/2,cy=H/2,h=info.offsetHeight;
+   const ox=incoming?incoming.tx-cx:0,oy=incoming?incoming.ty-cy:0;
+   const r={interlude:true,line,next:S.lines[line.next],until:line.end,incoming,
+     height:H,cx,cy,ox,oy,scale:1,full:1,amount:0,lastP:track?.lastP,
+     x0:W*.09,x1:W*.91,y0:cy-h/2,y1:cy+h/2,
+     a:[{t:line.t,x:cx,y:cy,w:W*.82,h}]};
+   breakFrame.style.transform='translate3d('+ox+'px,'+oy+'px,0)';
+   r.outgoing=nextMove(r);track=r;
+   rig.style.removeProperty('--reserve');
+   root.dataset.targets='1';
+ }
  function startTrack(line){
    // 跟词仅平滑句内移动。旧句的取景已交给留影层，新句从自己的首词开始。
    if(!S.long)smooth=null;
-   const c=S.cur,next=S.lines[line.next],incoming=track?.outgoing;
+   const c=S.cur,incoming=track?.outgoing;
+   const next=S.long&&opts.interludeInfo&&!opts.preview&&line.interlude||S.lines[line.next];
    const r={...anchors(c),line,next,until:next?.t??line.end,height:S.usable,ox:0,oy:0,incoming,lastP:null};
    if(incoming){
      const first=focusAt(r,line.t);
@@ -2065,8 +2020,9 @@ function runFx(now){
    const v=glide(target,dt);
    const tr=`translate3d(${W/2}px,${v.view.toFixed(3)}px,0) rotate(${v.angle.toFixed(3)}deg) scale(${v.z.toFixed(6)}) translate3d(${(-v.x).toFixed(3)}px,${(-v.y).toFixed(3)}px,0)`;
    if(tr!==r.last){plane.style.transform=tr;r.last=tr}
+   if(r.interlude)return;
    const phase=move?'moving':'sing';if(root.dataset.phase!==phase)root.dataset.phase=phase;
-   // 间奏只降低亮度，不扔掉世界坐标。翻译与歌名始终钉在屏幕上。
+   // 短空档只降低歌词亮度，保留世界坐标。
    const idle=S.long&&r.next?ease((p-Math.max(r.line.voiceEnd,r.a.at(-1).t)-1.6)/1.1):0;
    const fade=1-idle*.84;
    if(r.fade!==fade){S.cur.g.style.opacity=String(fade);sub.style.opacity=String(1-idle);r.fade=fade}
@@ -2189,40 +2145,96 @@ function runFx(now){
    c.node.style.transform='translate3d('+x+'px,'+y+'px,0) translate(-50%,-50%) rotate('+angle+'rad) scale('+z+')';
  }
 
-  let fast,slow,prev,armed=true,energy=0,hit=0;
+  // 每个频段单独跟踪突起，持续的低音不会吞掉中高频瞬态。
+ const bands=['bass','lowMid','mid','vocal','treble'];
+ const levels=bands.map(()=>0);
+ function detector(){
+   return {last:-Infinity,filters:bands.map(()=>({fast:null,slow:0,prev:0,armed:true,gain:0}))};
+ }
+ const wordBeat=detector(),lightBeat=detector();
+ let energy=0,hit=0;
+ function resetBeats(){
+   energy=hit=AU.ev.kick=AU.low=AU.mid=AU.vocal=0;
+   wordBeat.last=lightBeat.last=-Infinity;
+   for(const path of [wordBeat,lightBeat])for(const b of path.filters){b.fast=null;b.armed=true}
+ }
+ function setRange(path,value){
+   const range=Number.isFinite(value)?Math.max(0,Math.min(100,value)):0;
+   if(path.range===range)return;
+   path.range=range;
+   // 0% 保留旧版低音检测。每增加 25% 渐进加入一个更高的频段。
+   path.filters.forEach((b,i)=>{
+     const gain=i===0?1:unit(range/25+1-i);
+     if(b.gain!==gain){b.gain=gain;b.fast=null;b.armed=true}
+   });
+ }
+ function detect(path,now,dt,attack,release,sensitivity){
+   let peak=0;
+   for(let i=0;i<bands.length;i++){
+     const b=path.filters[i];if(!b.gain)break;
+     const value=levels[i]*b.gain;
+     if(b.fast===null){b.prev=b.fast=b.slow=value;continue}
+     b.fast+=(value-b.fast)*attack;b.slow+=(value-b.slow)*release;
+     const rise=value-b.prev;b.prev=value;
+     if(b.fast-b.slow<.028)b.armed=true;
+     if(b.armed&&value>.13/sensitivity&&rise>.001*dt/sensitivity&&b.fast-b.slow>(.045+b.slow*.09)/sensitivity){
+       peak=Math.max(peak,value-b.slow);b.armed=false;
+     }
+   }
+   if(!peak||now-path.last<=180)return 0;
+   path.last=now;
+   return opts.power*.01*Math.min(1,peak*1.7);
+ }
+ function readLevels(){
+   const a=ctx.audio?.getBands?.();
+   if(a&&(Number.isFinite(a.bass)||bands.some(key=>Number.isFinite(a[key])))){
+     for(let i=0;i<bands.length;i++)levels[i]=Number.isFinite(a[bands[i]])?unit(a[bands[i]]):0;
+     return;
+   }
+   // 旧接口只提供字节频谱，跳过直流分量，再按低到高分组。
+   const f=ctx.audio?.getSpectrum?.(),n=f?.length||0;
+   let start=1;
+   for(let i=0;i<bands.length;i++){
+     const end=i===4?n:Math.min(n,1+Math.round(Math.min(8,(n-1)/16)*2**i));
+     let sum=0;for(let j=start;j<end;j++)sum+=f[j];
+     levels[i]=end>start?unit(sum/(255*(end-start))):0;
+     start=end;
+   }
+ }
  function audio(now,dt){
-   const a=ctx.audio?.getBands?.();let low=a?.bass;
-   if(!Number.isFinite(low)){
-     const f=ctx.audio?.getSpectrum?.();low=0;const n=Math.min(8,(f?.length||0)-1);for(let j=1;j<=n;j++)low+=f[j]/(255*n);
-   }
-   AU.low=low;AU.mid=a?.mid||0;AU.vocal=a?.vocal||0;
-   const power=unit(ctx.audio?.getPower?.()??(.7*low+.3*AU.mid));
+   readLevels();
+   AU.low=levels[0];AU.mid=levels[2];AU.vocal=levels[3];
+   const power=unit(ctx.audio?.getPower?.()??(.7*AU.low+.3*AU.mid));
    energy+=(power-energy)*(1-Math.exp(-dt/(power>energy?90:300)));
-   if(fast==null){prev=fast=slow=low;return}
-   fast+=(low-fast)*(1-Math.exp(-dt/28));slow+=(low-slow)*(1-Math.exp(-dt/390));
-   if(fast-slow<.028)armed=true;
+   if(!opts.power)return;
+   const attack=1-Math.exp(-dt/28),release=1-Math.exp(-dt/390);
    const bs=Number.isFinite(+opts.beatSens)&&opts.beatSens>0?opts.beatSens/100:1;
-   if(opts.beatMode!=='off'&&opts.power&&armed&&low>.13/bs&&low-prev>.001*dt/bs&&fast-slow>(.045+slow*.09)/bs&&now-AU.lastKick>180){
-     hit=opts.power*.01*Math.min(1,(low-slow)*1.7);AU.ev.kick=hit;AU.lastKick=now;armed=false;
+   if(opts.beatMode!=='off'){
+     const kick=detect(wordBeat,now,dt,attack,release,bs);
+     if(kick)hit=kick;
    }
-   prev=low;
+   if(opts.flash)AU.ev.kick=detect(lightBeat,now,dt,attack,release,bs);
  }
  function beatFrame(now){
-   const c=S.cur;if(!c)return;
-   const age=unit((now-AU.lastKick)/265),a=hit*(1-age)**2;
+   const c=activeBreak?titleBeat:S.cur;if(!c)return;
+   const elapsed=now-wordBeat.last,age=unit(elapsed/265),a=hit*(1-age)**2;
    const bounce=opts.beatMode==='bounce'||opts.beatMode==='both';
    const shake=opts.beatMode==='shake'||opts.beatMode==='both';
    const lift=bounce?a*Math.sin(age*6.6):0,press=bounce?a*Math.cos(age*8):0;
-   const base=1+S.react*energy*.023;
-   const tr=lift||press||base>1.0001?`translateY(${(-H*.049*lift).toFixed(2)}px) scale(${(base+.042*press+.027*lift).toFixed(4)},${(base-.065*press+.04*lift).toFixed(4)})`:'';
+   // 先快速放大，轻微回弹后精确归位。动画只读取播放中的时钟。
+   const t=unit((elapsed-36)/274);
+   const zoom=opts.beatMode==='scale'&&elapsed<310
+     ? hit*.16*(elapsed<36?1-(1-elapsed/36)**2:(1-t)**3*Math.cos(t*5.2)):0;
+   const base=1+S.react*energy*.023+zoom;
+   const tr=lift||press||Math.abs(base-1)>.0001?`translateY(${(-H*.049*lift).toFixed(2)}px) scale(${(base+.042*press+.027*lift).toFixed(4)},${(base-.065*press+.04*lift).toFixed(4)})`:'';
    // 无限画布上的鼓点以取景框为中心，不能绕几千像素外的世界原点缩放。
-   if(tr!==S.beatTransform){(S.tracking?rig:beat).style.transform=tr;S.beatTransform=tr}
+   if(tr!==S.beatTransform){(activeBreak||S.tracking||opts.beatMode==='scale'?rig:beat).style.transform=tr;S.beatTransform=tr}
    // 不改写原有入场动画的 transform。最后一帧归零，避免留影卡在受力状态。
    if(shake&&(a||c.shaking)){
      c.shaking=!!a;const units=c.mg?c.shot.items:c.spans;
      for(let i=0;i<units.length;i++){
        const u=units[i],el=c.mg?u.m:u.el;
-       if(c.mg?u.t>position:!el.classList.contains('on'))continue;
+       if(!activeBreak&&(c.mg?u.t>position:!el.classList.contains('on')))continue;
        const k=(i*2.4+S.idx)*1.7,x=Math.sin(age*21+k),y=Math.cos(age*18+k*1.7);
        el.style.translate=a?`${(x*a*H*.011).toFixed(2)}px ${(y*a*H*.013).toFixed(2)}px`:'';
      }
@@ -2233,6 +2245,108 @@ function runFx(now){
    // 快切海报会整句入场，发光也要像镜头一样按原始词时间走，不能跟着章节编号走。
    let hot=null;for(const it of sh.items)if(!it.decor&&it.trackTime<=p&&(!hot||it.trackTime>hot.trackTime))hot=it;
    if(sh.hot!==hot){sh.hot?.inner.classList.remove('singing');hot?.inner.classList.add('singing');sh.hot=hot}
+ }
+
+  // 先合并连续的空行和占位符，再按音节结束时间识别没有占位符的间奏。
+ // 不依赖 getLineIndex()。不同音源在同一个空档可能返回上一句、空行或 -1。
+ function breakMarker(text){
+   if(!text)return true;
+   const label=text.replace(/[\s\u200b-\u200f\ufeff()[\]【】（）]/gu,'');
+   return !label||/^(?:[.…⋯。．｡·•♪♫♬♩🎶🎵~～—–-]+|间奏|間奏|纯音乐|純音樂|interlude|instrumental(?:break)?)$/iu.test(label);
+ }
+ function interludes(lines,duration){
+   const ranges=[];
+   let previousIndex=-1,marker=null;
+   for(let i=0;i<=lines.length;i++){
+     const current=lines[i],kind=current&&breakMarker(current.text);
+     if(kind){
+       current.breakAfter=previousIndex;
+       marker??=current;
+       continue;
+     }
+     // 只有歌词之间、明确标记或已知时长的长尾奏才进入歌曲信息页。
+     const previous=lines[previousIndex];
+     if(marker||previous&&(current||duration>0)){
+       const end=current?.t??(duration||lines[i-1].end);
+       let start=marker?.t??end;
+       if(previous){
+         let tail=previous.voiceEnd;
+         // 普通 LRC 可能把整句延长到下一句。只对没有独立末音时间的长行估时。
+         if(previous.lineOnly&&!marker&&(tail>=end-.08||previous.noEnd)){
+           const hold=Math.max(3.2,Math.min(6,1.2+previous.groups.length*.46));
+           tail=previous.t+hold;
+         }
+         // 逐词时间优先，避免占位符盖住长音。整句时间不可靠时优先用明确的空行。
+         if(!marker||!previous.lineOnly)start=tail;
+       }
+       // 看整段时长，不等十秒再弹出，也不扣除淡入淡出时间。
+       if(end-start>10+1e-9){
+         const span={start,t:start,end,next:current?i:-1,wt:[],voiceEnd:start,lastStart:start};
+         ranges.push(span);
+         if(previous)previous.interlude=span;
+       }
+     }
+     previousIndex=i;marker=null;
+   }
+   return ranges;
+ }
+ function lastBreak(t){
+   let lo=0,hi=breaks.length;
+   while(lo<hi){
+     const mid=(lo+hi)>>>1;
+     if(breaks[mid].start<=t)lo=mid+1;else hi=mid;
+   }
+   return breaks[lo-1];
+ }
+ function songInfo(center){
+   root.classList.toggle('interlude',center);
+   info.hidden=!center;
+   if(!center){
+     breakFrame.style.transform='';
+     titleBeat.shaking=false;titleEl.style.translate='';singerEl.style.translate='';
+     return;
+   }
+   info.classList.toggle('wideBeat',opts.beatMode==='scale'&&opts.power>100);
+   titleEl.textContent=songTitle||S.artist||'♪';
+   singerEl.textContent=songTitle&&S.artist!==songTitle?S.artist:'';
+   info.classList.remove('compact');
+   info.style.fontSize='';info.style.opacity='';
+   // 只在进入间奏、字体加载或窗口尺寸改变时测量，逐帧不读取布局。
+   let size=Math.min(W*.088,H*.15);
+   info.style.fontSize=size+'px';
+   for(let i=0;i<7;i++){
+     if(info.offsetHeight<=H*.65&&titleEl.offsetHeight<=size*1.18*4+.5)break;
+     if(size<=Math.min(20,H*.065))break;
+     size*=.86;info.style.fontSize=size+'px';
+   }
+   if(info.offsetHeight>H*.68)info.classList.add('compact');
+ }
+ function showBreak(span,dt,isPaused){
+   const entering=activeBreak!==span;
+   if(entering){
+     const join=S.long&&track&&S.cur&&track.next===span;
+     if(join)parkTrack(span.start);
+     if(S.idx!==-99||activeBreak)clear(!!join,!!S.cur);
+     activeBreak=span;
+     root.dataset.phase='interlude';
+     light.style.transform='translate('+W*.5+'px,'+H*.5+'px)';
+     light.style.setProperty('--lsz',Math.round(Math.max(H*1.7,700))+'px');
+     S.lsz=null;
+     songInfo(true);
+     if(S.long)startBreakTrack(span);
+   }
+   if(S.long){drawTrack(position);drawTrails(position)}
+   if(!isPaused||entering){
+     const exit=(span.end-position)/.2;
+     const fade=isPaused?1:unit(Math.min((position-span.start)/.24,exit));
+     info.style.opacity=String(fade*(2-fade));
+   }
+   if(!isPaused){
+     playMs+=dt;audio(playMs,dt);
+     if(opts.flash)runFx(playMs);
+   }
+   beatFrame(playMs);
+   syncPause(isPaused);
  }
 
  // 保留真实音节结束时刻，区分「唱完」与宿主设置的「这一行离开画面」。
@@ -2257,23 +2371,35 @@ function runFx(now){
    }
    const tail=timed.at(-1),lastStart=tail?.startTime??wt.at(-1)??t;
    const voiceEnd=tail?.endTime>lastStart?tail.endTime:line.endTime>lastStart?line.endTime:lastStart+.24;
-   return {text,t,end,groups,wt,lastStart,voiceEnd,chorus:!!line.isChorus||/chorus|副歌/i.test(line.songPart||''),translation:line.translation||''};
+   const lineOnly=!timed.length||(timed.length===1&&groups.length>1&&Math.abs(lastStart-t)<.08);
+   const noEnd=!(tail?.endTime>lastStart||line.endTime>lastStart);
+   return {text,t,end,groups,wt,lastStart,voiceEnd,lineOnly,noEnd,chorus:!!line.isChorus||/chorus|副歌/i.test(line.songPart||''),translation:line.translation||''};
  }
  S.lines=(ctx.lines||[]).map(prepare);
+ const songDuration=()=>Number(ctx.getDuration?.())||0;
+ let duration=songDuration(),breaks=interludes(S.lines,duration);
+ let activeBreak=null;
  const counts=new Map();for(const l of S.lines){l.rep=counts.get(l.text)||0;counts.set(l.text,l.rep+1)}
  for(const l of S.lines)if(l.text.length>=4&&counts.get(l.text)>1)l.chorus=true;
  markSections(S.lines);
  for(let i=S.lines.length-1,next=-1;i>=0;i--){S.lines[i].next=next;if(S.lines[i].groups.length)next=i}
- function clear(){
+ function clear(keepTrack=false,keepBeats=keepTrack){
+   if(activeBreak){activeBreak=null;songInfo(false)}
+   S.lineCtx=null;
    stopInheritance();checkedTrack=null;
-   epoch++;deferred.clear();for(const a of root.getAnimations({subtree:true}))a.cancel();
-   stage.replaceChildren();MGL.replaceChildren();MGTOP.replaceChildren();MGPAN.replaceChildren();sub.textContent='';
-   memory.replaceChildren();resetPlane();resetTrack();delete root.dataset.line;delete root.dataset.layout;
-   root.classList.remove('mgAcc','mgPaper','mgShot','mgLight');
+   epoch++;deferred.clear();
+   for(const a of root.getAnimations({subtree:true})){
+     if(!keepTrack||!memory.contains(a.effect?.target))a.cancel();
+   }
+   stage.replaceChildren();MGL.replaceChildren();sub.textContent='';
+   if(!keepTrack){memory.replaceChildren();resetPlane();resetTrack()}
+   if(!keepBeats)resetBeats();
+   delete root.dataset.line;delete root.dataset.layout;
    Object.assign(S,{cur:null,idx:-99,canvasMove:null,pathLine:null,dive:null,sec:null,region:null,prevLay:null,lastComp:null,lastTheme:null,lastCamLine:-99,fxAnim:false,fxLine:null,fxBase:null,beatTransform:'',kindAt:{}});
    Object.assign(ST,{live:[],path:null,cam:null,lastIdx:-9,pending:null});Object.assign(CV,{live:[],cam:{x:0,y:0},dir:null,n:0,lastIdx:-9});
-   Object.assign(MG,{outgoing:null,hold:null,afterBreak:true,inChorus:false,panel:'none',nLines:null,kinOut:false,cutUntil:null,chorusN:0,verseN:0,prevRapid:false,n:0,last:[],dir:1});
-   fast=null;armed=true;hit=energy=0;AU.lastKick=-1000;AU.ev.kick=AU.low=AU.mid=AU.vocal=0;light.style.opacity='0';
+   Object.assign(MG,{outgoing:null,hold:null,afterBreak:true,inChorus:false,nLines:null,kinOut:false,cutUntil:null,chorusN:0,verseN:0,prevRapid:false,last:[],dir:1});
+   if(keepTrack)S.beatTransform=rig.style.transform;
+   light.style.opacity='0';
  }
  function apply(raw,theme,display){
    opts=options(raw);
@@ -2283,17 +2409,18 @@ function runFx(now){
    S.camMode=opts.camera;root.dataset.theme=S.theme;root.dataset.raw=String(raw.enter);
    S.long=opts.camera==='stream';S.tracking=S.long||opts.camera==='follow';
    root.classList.toggle('tracking',S.tracking);
-   S.chaos=opts.chaos/100;S.camAmt=opts.camAmount;S.react=opts.reactivity/100;S.chorusBg=opts.panel;S.flashes=opts.flash;
+   S.chaos=opts.chaos/100;S.camAmt=opts.camAmount;S.react=opts.reactivity/100;S.flashes=opts.flash;
    S.pick=opts.pick||null;S.face=opts.face&&opts.face!=='auto'?opts.face:null;
    root.classList.toggle('fixed',S.camMode==='off');
    root.classList.toggle('noGlow',!opts.glow);root.classList.toggle('noFlash',!opts.flash);
    root.classList.toggle('upper',!!opts.upper);
-   info.hidden=!opts.showSong||!info.textContent;root.classList.toggle('hasInfo',!info.hidden);
+   root.classList.toggle('day',!!theme.isDaylight);
+   songInfo(false);
 
    // 完全自定义版：歌词区域整体偏移（世界坐标内平移，跟词/留影仍用同一套坐标）。
    const sx=W*(opts.stageX||0)/100,sy=H*(opts.stageY||0)/100;
    const shift=sx||sy?`${sx.toFixed(1)}px ${sy.toFixed(1)}px`:'';
-   for(const el of [stage,MGL,MGTOP,memory])el.style.translate=shift;
+   for(const el of [stage,MGL,memory])el.style.translate=shift;
    const subColor=colorOf(opts.subColor);
    sub.style.color=subColor||'';info.style.color=subColor||'';
    if(!S.face){
@@ -2309,7 +2436,6 @@ function runFx(now){
    metrics.clear();
    root.style.setProperty('--text',colorOf(opts.textColor)||(opts.palette&&theme.primaryColor)||(theme.isDaylight?'#141418':'#f4f1ea'));
    root.style.setProperty('--accent',colorOf(opts.accentColor)||(opts.palette&&theme.accentColor)||'#ff4d6d');drawLight();
-   S.screens=[{x:0,y:0,w:W,h:H}];
    // 字幕字号/位置与底部安全区联动，避免歌词和翻译互相压字。
    const px=Math.max(10,Math.min(W*.036,H*.034)*(display.subtitleFontScale||1)*(opts.subScale??100)/100);
    root.style.setProperty('--sub',px.toFixed(1)+'px');
@@ -2337,23 +2463,54 @@ function runFx(now){
   for(const el of targets){if(!el)continue;try{el.animate(frames,{duration:d,easing:'cubic-bezier(.2,.72,.25,1)'})}catch{}}
  }
  function schedule(){if(!dead&&raf===null)raf=requestAnimationFrame(render)}
+ function syncPause(isPaused,settle=false){
+   if(isPaused!==paused||isPaused&&settle){for(const a of root.getAnimations({subtree:true})){
+     if(isPaused&&a.playState==='running')a.pause();else if(!isPaused&&a.playState==='paused')a.play();
+   }}
+   paused=isPaused;
+ }
+ // 拉频段滑条只更新对应检测器，避免重排当前字幕或清空一镜到底留影。
+ const sceneSettings=settings.filter(s=>s.key!=='beatBand'&&s.key!=='lightBand');
  function render(now){
    raf=null;if(dead)return;
    const isPaused=!!(ctx.staticMode||ctx.isPaused());if(!isPaused)schedule();
    const dt=stamp==null||paused?0:Math.min(120,Math.max(0,now-stamp));stamp=now;
    const raw=ctx.getSettings()||{},display=ctx.getDisplay?.()||{},theme=ctx.getTheme()||{};
    const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;
-   const key=[w,h,...settings.map(s=>raw[s.key]),theme.accentColor,theme.primaryColor,theme.isDaylight,theme.fontFamilyStack,theme.fontFamily,theme.fontWeight,theme.fontStyle,display.showText,display.showSubtitleTranslation,display.hideTranslationSubtitle,display.lyricsFontScale,display.subtitleFontScale].join('|');
+   const key=[w,h,...sceneSettings.map(s=>raw[s.key]),theme.accentColor,theme.primaryColor,theme.isDaylight,theme.fontFamilyStack,theme.fontFamily,theme.fontWeight,theme.fontStyle,display.showText,display.showSubtitleTranslation,display.hideTranslationSubtitle,display.lyricsFontScale,display.subtitleFontScale].join('|');
    const changed=dirty||key!==config;dirty=false;config=key;
    let index=ctx.staticMode&&ctx.staticLineIndex>=0?ctx.staticLineIndex:ctx.getLineIndex();
-   position=Number(ctx.currentTime.get())||0;
+   position=Number(clock.get())||0;
    if(ctx.staticMode&&S.lines[index])position=S.lines[index].end-.01;
    const jump=lastTime!=null&&(position<lastTime-.08||position-lastTime>.45||isPaused&&Math.abs(position-lastTime)>.025);
    lastTime=position;S.playing=!isPaused;
    if(changed||jump)clear();
    if(changed){W=w;H=h;apply(raw,theme,display)}
+   setRange(wordBeat,raw.beatBand);setRange(lightBeat,raw.lightBand);
    if(display.showText===false){root.hidden=true;return}root.hidden=false;
+   const useBreaks=!ctx.staticMode&&opts.interludeInfo&&!opts.preview;
+   if(useBreaks){
+     if(!duration&&ctx.getDuration){
+       duration=songDuration();if(duration>0)breaks=interludes(S.lines,duration);
+     }
+     const span=lastBreak(position);
+     if(span&&position<span.end){showBreak(span,dt,isPaused);return}
+     if(activeBreak){
+       if(activeBreak.next>=0&&position>=activeBreak.end){
+         if(S.long){
+           activeBreak=null;songInfo(false);
+         }else clear(false,true);
+       }else clear();
+     }
+     // 宿主可能在新一句起唱后仍指向上一句、间奏占位符或 -1。
+     if(span&&span.next>=0&&index<span.next&&position<S.lines[span.next].end)index=span.next;
+   }
    index=clockIndex(index,jump,changed,isPaused);
+   // 太短的占位符不值得切画面，沿用上一句，绝不把省略号放大排版。
+   if(useBreaks&&S.lines[index]?.breakAfter!=null){
+     const marker=S.lines[index];
+     index=position<marker.end?marker.breakAfter:-1;
+   }
    const line=S.lines[index];
    if(!line?.groups.length){if(S.idx!==-1){clear();S.idx=-1}paused=isPaused;return}
    if(opts.preview&&(!layoutFilter(line.groups)(opts.layout)||
@@ -2395,12 +2552,11 @@ function runFx(now){
      beatFrame(playMs);
    }
    if(settle)root.classList.remove('still');
-   if(isPaused!==paused||isPaused&&settle){for(const a of root.getAnimations({subtree:true})){
-     if(isPaused&&a.playState==='running')a.pause();else if(!isPaused&&a.playState==='paused')a.play();
-   }}paused=isPaused;
+   syncPause(isPaused,settle);
  }
  const ro=new ResizeObserver(schedule);ro.observe(host);
- const un=ctx.subscribe(schedule),ut=ctx.currentTime.on?.('change',schedule);
+ const un=ctx.onChange?ctx.onChange(schedule):ctx.subscribe(schedule);
+ const ut=ctx.onLyricTime?ctx.onLyricTime(schedule):ctx.lyricTime?clock.on?.(schedule):clock.on?.('change',schedule);
  function reload(){dirty=true;metrics.clear();schedule()}
  document.fonts?.addEventListener('loadingdone',reload);schedule();
  return ()=>{dead=true;if(raf!==null)cancelAnimationFrame(raf);ro.disconnect();un?.();ut?.();document.fonts?.removeEventListener('loadingdone',reload);clear();host.remove()};

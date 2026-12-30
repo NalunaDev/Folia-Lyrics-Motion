@@ -2,9 +2,9 @@
   "folium": 1,
   "id": "lyrics-motion-picker",
   "name": "流动字幕 · 简单配置版",
-  "version": "1.5.3",
+  "version": "1.6.2",
   "author": "NaLuna（Folia 适配）",
-  "description": "提供一镜到底和跟随唱词两种运镜预设。自动搭配 38 种文字构图、15 种动效海报和 22 种进场动画。15 项设置可调节留影、共词继承、镜头、鼓点和外观，歌词字体统一跟随 Folia。",
+  "description": "一镜到底与跟随唱词两种预设。自动搭配 38 种文字构图、15 种动效海报和 22 种进场动画。超过 10 秒的间奏居中显示歌名和歌手，支持整幅歌词随鼓点放大回弹，歌词和灯光的触发频段可分开调节。",
   "client": "client.mjs",
   "permissions": [],
   "preview": "preview.jpg"

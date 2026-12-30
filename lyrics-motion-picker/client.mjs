@@ -1,6 +1,6 @@
 // Kinetic Lyrics by Il-Kikkinu · Folia 适配与扩展 NaLuna。来源和授权状态见 THIRD_PARTY_NOTICES.md。
-const styles="#light{position:absolute;left:0;top:0;width:var(--lsz,1600px);height:var(--lsz,1600px);margin:calc(var(--lsz,1600px)/-2) 0 0 calc(var(--lsz,1600px)/-2);\n  pointer-events:none;opacity:0;mix-blend-mode:screen;will-change:transform,opacity;display:block;\n  transition:transform 1.1s cubic-bezier(.3,.8,.3,1)}\n.ws.glint{text-shadow:0 0 calc(var(--glow,.12em)*2.2) color-mix(in srgb,var(--accent) 60%,white)!important;transition:text-shadow .05s}\n/* transition themes: timing per theme, extra effects via individual 'translate'/'clip-path' so they don't fight the layout transform */\n.t-slam{transition:transform .85s cubic-bezier(.16,1,.3,1),opacity .3s .1s}\n.t-drop{transition:transform .9s cubic-bezier(.34,1.45,.6,1),opacity .25s .1s}\n.t-zoom{transition:transform .7s cubic-bezier(.2,.9,.25,1),opacity .4s .05s}\n.t-spin{transition:transform 1s cubic-bezier(.2,1.2,.3,1),opacity .35s .1s}\n.t-fade{transition:transform 1.4s cubic-bezier(.2,.7,.2,1),opacity .9s}\n.t-wipe{transition:clip-path .55s cubic-bezier(.7,0,.2,1) .05s,opacity .01s .05s;clip-path:inset(0 100% 0 0)}\n.t-wipe.on{clip-path:inset(-40% -12% -40% -12%)}\n.t-rise{transition:clip-path .6s cubic-bezier(.7,0,.2,1) .05s,transform .7s cubic-bezier(.16,1,.3,1),opacity .01s .05s;clip-path:inset(100% 0 0 0)}\n.t-rise.on{clip-path:inset(-40% -12% -40% -12%)}\n.t-glitch{transition:opacity .01s}\n.t-glitch.on{animation:glitch .45s steps(1) both}\n@keyframes glitch{0%{translate:-40px 6px;opacity:.9}12%{translate:28px -10px}24%{translate:-14px 3px;opacity:.4}36%{translate:22px 0;opacity:1}48%{translate:-6px -4px}60%{translate:10px 2px;opacity:.6}72%{translate:-3px 0;opacity:1}100%{translate:0 0}}\n.t-pop{transition:transform .55s cubic-bezier(.3,1.8,.5,1),opacity .15s .05s}\n.t-gravity{transition:transform .95s cubic-bezier(.3,1.35,.55,1) .18s,opacity .01s .18s}\n.t-carry{transition:transform .75s cubic-bezier(.65,0,.25,1),opacity .01s}\n.t-collide{transition:opacity .01s}\n.carried .ws{opacity:.4}.carried .ws.on{opacity:1}\n.t-flip,.t-swing{transition:transform .8s cubic-bezier(.2,1.25,.35,1),opacity .2s .05s;transform-origin:50% 50%;backface-visibility:hidden}\n.t-stretch{transition:transform .6s cubic-bezier(.15,1.3,.3,1),opacity .15s}\n.t-squash{transition:transform .5s cubic-bezier(.3,1.9,.5,1),opacity .1s}\n.t-rubber{transition:transform .9s cubic-bezier(.2,2.2,.4,.8),opacity .1s}\n.t-skew{transition:transform .75s cubic-bezier(.16,1.15,.3,1),opacity .2s .05s}\n.t-fly{transition:transform 1s cubic-bezier(.12,.9,.25,1),opacity .3s .1s}\n.t-orbit{transition:transform 1.1s cubic-bezier(.25,.9,.3,1),opacity .35s .1s}\n.t-split{transition:clip-path .6s cubic-bezier(.7,0,.2,1) .05s,opacity .01s .05s;clip-path:inset(0 50% 0 50%)}\n.t-split.on{clip-path:inset(-40% -12% -40% -12%)}\n.t-iris{transition:clip-path .7s cubic-bezier(.6,0,.2,1) .05s,transform .9s cubic-bezier(.2,.8,.3,1),opacity .01s .05s;clip-path:circle(0% at 50% 50%)}\n.t-iris.on{clip-path:circle(110% at 50% 50%)}\n.t-cascade,.t-wave{transition:opacity .01s}\n.l{display:inline-block}\n.t-cascade .l{opacity:0;translate:0 -.7em;rotate:-12deg;transition:translate .45s cubic-bezier(.2,1.5,.4,1),rotate .45s,opacity .15s;transition-delay:calc(var(--i)*28ms)}\n.t-cascade .ws.on .l{opacity:1;translate:0 0;rotate:0deg}\n.t-wave .l{opacity:0;translate:0 .55em;scale:.6;transition:translate .5s cubic-bezier(.3,1.6,.5,1),scale .5s cubic-bezier(.3,1.6,.5,1),opacity .2s;transition-delay:calc(var(--i)*35ms)}\n.t-wave .ws.on .l{opacity:1;translate:0 0;scale:1}\n.ex-glitch{animation:glitchOut .3s steps(1) forwards}\n@keyframes glitchOut{0%{translate:0 0}25%{translate:30px -8px;opacity:.7}50%{translate:-24px 6px;opacity:.9}75%{translate:12px 0;opacity:.3}100%{translate:0 0;opacity:0}}\n/* words are inline-blocks so each can move on its own (spaces live outside the spans) */\n.ws{display:inline-block}\n.adlib{font-family:Consolas,\"Cascadia Mono\",monospace;text-transform:lowercase;letter-spacing:.2em;opacity:.55}\n#stage{position:absolute;inset:0}\n#mgl{position:absolute;left:0;top:0;overflow:hidden;pointer-events:none;contain:strict;color:var(--text)}#mgpan,#mgtop{position:absolute;inset:0;pointer-events:none}#mgtop{z-index:20}.paper.mgShot #tickbox{display:none}\n.paper.mgAcc #stage{--text:#0b0b0d;--accent:#f4f1ea}.paper.mgPaper #stage{--text:#0b0b0d}.paper.mgAcc #stage .ws,.paper.mgPaper #stage .ws,.paper.mgAcc #stage .u,.paper.mgPaper #stage .u{color:#0b0b0d!important;text-shadow:none!important;-webkit-text-stroke-color:#0b0b0d!important}.paper.mgAcc #stage .ws.key,.paper.mgAcc #stage .u.key{color:#f4f1ea!important}\n.mgp{position:absolute;transition:background .25s}.mgs{position:absolute;inset:0;z-index:1}\n.mgm{position:absolute;overflow:hidden;white-space:nowrap}.mgi{position:absolute;left:0;white-space:nowrap;will-change:transform}\n.mgb{position:absolute;inset:0;transform:scaleX(0)}.mgfw{position:absolute;inset:0;overflow:hidden;will-change:transform}\n.mgo{color:transparent!important;-webkit-text-stroke-width:.022em}.mgl1{position:absolute}.mgcur{position:absolute;left:0;top:0}\n.mgwipe{position:absolute;inset:0;z-index:5}.mgflash{position:absolute;inset:0;background:#fff;z-index:6;opacity:0}\n.mg-big{font-family:\"Bahnschrift\",Anton,Impact,\"Microsoft YaHei UI\",\"Yu Gothic UI\",\"Malgun Gothic\",sans-serif;font-weight:700;font-stretch:condensed;font-variation-settings:\"wdth\" 75,\"wght\" 700;text-transform:uppercase;line-height:.9;font-synthesis:none}\n.mg-blk{font-family:\"Segoe UI Black\",\"Archivo Black\",\"Microsoft YaHei\",\"Yu Gothic\",\"Malgun Gothic\",sans-serif;font-weight:900;line-height:.98;letter-spacing:-.03em;font-synthesis:none}\n.mg-mono{font-family:Consolas,\"Anonymous Pro\",\"MS Gothic\",monospace;text-transform:uppercase;letter-spacing:.3em;line-height:1.3}\n.mg-mono2{font-family:Consolas,\"Anonymous Pro\",\"MS Gothic\",monospace;line-height:1.3}\n.box{position:absolute;overflow:visible;will-change:transform}\n.exit,.cam{position:absolute;inset:0;transform-origin:center}\n.exit{transition:transform .6s cubic-bezier(.6,0,.4,1),opacity .55s ease .05s}\n.cam{animation:drift 40s ease-in-out infinite alternate}\n@keyframes drift{from{transform:rotate(-.6deg) scale(1)}to{transform:rotate(.6deg) scale(1.012)}}\n.grp{position:absolute;inset:0;pointer-events:none}\n.u{position:absolute;left:0;top:0;white-space:nowrap;line-height:.9;\n   will-change:auto}\n.ws{opacity:0;transition:opacity .15s}\n.ws.on{opacity:1}\n.ws.hot{text-shadow:0 0 var(--glow,.12em) color-mix(in srgb,var(--accent) 70%,transparent)}\n\n.f-cond{font-family:\"Bahnschrift\",\"Microsoft YaHei UI\",\"Yu Gothic UI\",\"Malgun Gothic\",sans-serif;font-weight:700;font-stretch:condensed;font-variation-settings:\"wdth\" 75,\"wght\" 700;text-transform:uppercase;letter-spacing:-.01em}\n.f-black{font-family:\"Segoe UI Black\",\"Segoe UI\",\"Microsoft YaHei\",\"Yu Gothic\",\"Malgun Gothic\",sans-serif;font-weight:900;letter-spacing:-.04em}\n.f-impact{font-family:Impact,Haettenschweiler,\"Microsoft YaHei\",\"Yu Gothic\",\"Malgun Gothic\",sans-serif;text-transform:uppercase}\n.f-serif{font-family:Georgia,\"Times New Roman\",\"SimSun\",\"Yu Mincho\",\"Batang\",serif;font-style:italic;font-weight:400;letter-spacing:-.02em}\n.f-mono{font-family:Consolas,\"Cascadia Mono\",\"MS Gothic\",\"SimHei\",monospace;text-transform:uppercase;letter-spacing:.35em;font-weight:400}\n\n.acc{color:var(--accent)}\n.outline{color:transparent;-webkit-text-stroke:max(1.5px,.018em) var(--text)}\n.outline.acc{-webkit-text-stroke-color:var(--accent)}\n.ghost{color:transparent;-webkit-text-stroke:max(1px,.012em) var(--text)}";
-const english={"推近":"Zoom in","跟随唱词":"Follow Words","句子转场":"Line transition","直接切换":"Cut","淡出淡入":"Crossfade","上推":"Push up","共词继承概率（%）":"Word carryover chance (%)","镜头平滑度（%）":"Camera smoothing (%)","渐隐":"Fade out","模糊渐隐":"Blur and fade","缩小渐隐":"Shrink and fade","直接消失":"Disappear instantly","镜头移动强度（%）":"Camera movement (%)","鼓点力度（%）":"Beat strength (%)","鼓点环境光":"Ambient beat lighting","画布大小（%）":"Canvas size (%)","显示翻译":"Show translation","当前唱词发光":"Glow on active word","跟随播放器主题色":"Use player theme colors","流动字幕 · 简单配置版":"Lyrics Motion · Simple","运镜预设":"Camera preset","一镜到底":"One Take","一镜到底连续穿行于多句歌词之间。跟随唱词逐句构图，镜头追随当前唱词。":"One Take moves continuously across lines. Follow Words tracks the active word in a new layout for each line.","播放效果":"Playback","构图混乱程度（%）":"Layout randomness (%)","前句留影不透明度（%）":"Previous line opacity (%)","数值越大，上一句越清晰。设为 0 关闭留影。":"Higher values keep the previous line more visible. Set to 0 to disable trails.","一镜到底 · 专属":"One Take only","留影时长（毫秒，含退场）":"Trail duration incl. exit (ms)","留影消失动画":"Trail exit","跟随唱词 · 专属":"Follow Words only","相邻歌词有匹配词时，优先继承句尾，其次从句尾接到句首。设为 0 关闭。":"Carry the last word to the end of the next line if it matches, then try the first word. Set to 0 to disable.","音乐响应":"Music response","外观":"Appearance"};
+const styles="#light{position:absolute;left:0;top:0;width:var(--lsz,1600px);height:var(--lsz,1600px);margin:calc(var(--lsz,1600px)/-2) 0 0 calc(var(--lsz,1600px)/-2);\n  pointer-events:none;opacity:0;mix-blend-mode:screen;will-change:transform,opacity;display:block;\n  transition:transform 1.1s cubic-bezier(.3,.8,.3,1)}\n.ws.glint{text-shadow:0 0 calc(var(--glow,.12em)*2.2) color-mix(in srgb,var(--accent) 60%,white)!important;transition:text-shadow .05s}\n/* transition themes: timing per theme, extra effects via individual 'translate'/'clip-path' so they don't fight the layout transform */\n.t-slam{transition:transform .85s cubic-bezier(.16,1,.3,1),opacity .3s .1s}\n.t-drop{transition:transform .9s cubic-bezier(.34,1.45,.6,1),opacity .25s .1s}\n.t-zoom{transition:transform .7s cubic-bezier(.2,.9,.25,1),opacity .4s .05s}\n.t-spin{transition:transform 1s cubic-bezier(.2,1.2,.3,1),opacity .35s .1s}\n.t-fade{transition:transform 1.4s cubic-bezier(.2,.7,.2,1),opacity .9s}\n.t-wipe{transition:clip-path .55s cubic-bezier(.7,0,.2,1) .05s,opacity .01s .05s;clip-path:inset(0 100% 0 0)}\n.t-wipe.on{clip-path:inset(-40% -12% -40% -12%)}\n.t-rise{transition:clip-path .6s cubic-bezier(.7,0,.2,1) .05s,transform .7s cubic-bezier(.16,1,.3,1),opacity .01s .05s;clip-path:inset(100% 0 0 0)}\n.t-rise.on{clip-path:inset(-40% -12% -40% -12%)}\n.t-glitch{transition:opacity .01s}\n.t-glitch.on{animation:glitch .45s steps(1) both}\n@keyframes glitch{0%{translate:-40px 6px;opacity:.9}12%{translate:28px -10px}24%{translate:-14px 3px;opacity:.4}36%{translate:22px 0;opacity:1}48%{translate:-6px -4px}60%{translate:10px 2px;opacity:.6}72%{translate:-3px 0;opacity:1}100%{translate:0 0}}\n.t-pop{transition:transform .55s cubic-bezier(.3,1.8,.5,1),opacity .15s .05s}\n.t-gravity{transition:transform .95s cubic-bezier(.3,1.35,.55,1) .18s,opacity .01s .18s}\n.t-carry{transition:transform .75s cubic-bezier(.65,0,.25,1),opacity .01s}\n.t-collide{transition:opacity .01s}\n.carried .ws{opacity:.4}.carried .ws.on{opacity:1}\n.t-flip,.t-swing{transition:transform .8s cubic-bezier(.2,1.25,.35,1),opacity .2s .05s;transform-origin:50% 50%;backface-visibility:hidden}\n.t-stretch{transition:transform .6s cubic-bezier(.15,1.3,.3,1),opacity .15s}\n.t-squash{transition:transform .5s cubic-bezier(.3,1.9,.5,1),opacity .1s}\n.t-rubber{transition:transform .9s cubic-bezier(.2,2.2,.4,.8),opacity .1s}\n.t-skew{transition:transform .75s cubic-bezier(.16,1.15,.3,1),opacity .2s .05s}\n.t-fly{transition:transform 1s cubic-bezier(.12,.9,.25,1),opacity .3s .1s}\n.t-orbit{transition:transform 1.1s cubic-bezier(.25,.9,.3,1),opacity .35s .1s}\n.t-split{transition:clip-path .6s cubic-bezier(.7,0,.2,1) .05s,opacity .01s .05s;clip-path:inset(0 50% 0 50%)}\n.t-split.on{clip-path:inset(-40% -12% -40% -12%)}\n.t-iris{transition:clip-path .7s cubic-bezier(.6,0,.2,1) .05s,transform .9s cubic-bezier(.2,.8,.3,1),opacity .01s .05s;clip-path:circle(0% at 50% 50%)}\n.t-iris.on{clip-path:circle(110% at 50% 50%)}\n.t-cascade,.t-wave{transition:opacity .01s}\n.l{display:inline-block}\n.t-cascade .l{opacity:0;translate:0 -.7em;rotate:-12deg;transition:translate .45s cubic-bezier(.2,1.5,.4,1),rotate .45s,opacity .15s;transition-delay:calc(var(--i)*28ms)}\n.t-cascade .ws.on .l{opacity:1;translate:0 0;rotate:0deg}\n.t-wave .l{opacity:0;translate:0 .55em;scale:.6;transition:translate .5s cubic-bezier(.3,1.6,.5,1),scale .5s cubic-bezier(.3,1.6,.5,1),opacity .2s;transition-delay:calc(var(--i)*35ms)}\n.t-wave .ws.on .l{opacity:1;translate:0 0;scale:1}\n.ex-glitch{animation:glitchOut .3s steps(1) forwards}\n@keyframes glitchOut{0%{translate:0 0}25%{translate:30px -8px;opacity:.7}50%{translate:-24px 6px;opacity:.9}75%{translate:12px 0;opacity:.3}100%{translate:0 0;opacity:0}}\n/* words are inline-blocks so each can move on its own (spaces live outside the spans) */\n.ws{display:inline-block}\n.adlib{font-family:Consolas,\"Cascadia Mono\",monospace;text-transform:lowercase;letter-spacing:.2em;opacity:.55}\n#stage{position:absolute;inset:0}\n#mgl{position:absolute;left:0;top:0;overflow:hidden;pointer-events:none;contain:strict;color:var(--text)}\n.mgs{position:absolute;inset:0;z-index:1}\n.mgm{position:absolute;overflow:hidden;white-space:nowrap}.mgi{position:absolute;left:0;white-space:nowrap;will-change:transform}\n.mgb{position:absolute;inset:0;transform:scaleX(0)}.mgfw{position:absolute;inset:0;overflow:hidden;will-change:transform}\n.mgo{color:transparent!important;-webkit-text-stroke-width:.022em}.mgl1{position:absolute}.mgcur{position:absolute;left:0;top:0}\n.mg-big{font-family:\"Bahnschrift\",Anton,Impact,\"Microsoft YaHei UI\",\"Yu Gothic UI\",\"Malgun Gothic\",sans-serif;font-weight:700;font-stretch:condensed;font-variation-settings:\"wdth\" 75,\"wght\" 700;text-transform:uppercase;line-height:.9;font-synthesis:none}\n.mg-blk{font-family:\"Segoe UI Black\",\"Archivo Black\",\"Microsoft YaHei\",\"Yu Gothic\",\"Malgun Gothic\",sans-serif;font-weight:900;line-height:.98;letter-spacing:-.03em;font-synthesis:none}\n.mg-mono{font-family:Consolas,\"Anonymous Pro\",\"MS Gothic\",monospace;text-transform:uppercase;letter-spacing:.3em;line-height:1.3}\n.mg-mono2{font-family:Consolas,\"Anonymous Pro\",\"MS Gothic\",monospace;line-height:1.3}\n.box{position:absolute;overflow:visible;will-change:transform}\n.exit,.cam{position:absolute;inset:0;transform-origin:center}\n.exit{transition:transform .6s cubic-bezier(.6,0,.4,1),opacity .55s ease .05s}\n.cam{animation:drift 40s ease-in-out infinite alternate}\n@keyframes drift{from{transform:rotate(-.6deg) scale(1)}to{transform:rotate(.6deg) scale(1.012)}}\n.grp{position:absolute;inset:0;pointer-events:none}\n.u{position:absolute;left:0;top:0;white-space:nowrap;line-height:.9;\n   will-change:auto}\n.ws{opacity:0;transition:opacity .15s}\n.ws.on{opacity:1}\n.ws.hot{text-shadow:0 0 var(--glow,.12em) color-mix(in srgb,var(--accent) 70%,transparent)}\n\n.f-cond{font-family:\"Bahnschrift\",\"Microsoft YaHei UI\",\"Yu Gothic UI\",\"Malgun Gothic\",sans-serif;font-weight:700;font-stretch:condensed;font-variation-settings:\"wdth\" 75,\"wght\" 700;text-transform:uppercase;letter-spacing:-.01em}\n.f-black{font-family:\"Segoe UI Black\",\"Segoe UI\",\"Microsoft YaHei\",\"Yu Gothic\",\"Malgun Gothic\",sans-serif;font-weight:900;letter-spacing:-.04em}\n.f-impact{font-family:Impact,Haettenschweiler,\"Microsoft YaHei\",\"Yu Gothic\",\"Malgun Gothic\",sans-serif;text-transform:uppercase}\n.f-serif{font-family:Georgia,\"Times New Roman\",\"SimSun\",\"Yu Mincho\",\"Batang\",serif;font-style:italic;font-weight:400;letter-spacing:-.02em}\n.f-mono{font-family:Consolas,\"Cascadia Mono\",\"MS Gothic\",\"SimHei\",monospace;text-transform:uppercase;letter-spacing:.35em;font-weight:400}\n\n.acc{color:var(--accent)}\n.outline{color:transparent;-webkit-text-stroke:max(1.5px,.018em) var(--text)}\n.outline.acc{-webkit-text-stroke-color:var(--accent)}\n.ghost{color:transparent;-webkit-text-stroke:max(1px,.012em) var(--text)}";
+const english={"推近":"Zoom in","跟随唱词":"Follow Words","句子转场":"Line transition","直接切换":"Cut","淡出淡入":"Crossfade","上推":"Push up","共词继承概率（%）":"Word carryover chance (%)","镜头平滑度（%）":"Camera smoothing (%)","渐隐":"Fade out","模糊渐隐":"Blur and fade","缩小渐隐":"Shrink and fade","直接消失":"Disappear instantly","镜头移动强度（%）":"Camera movement (%)","鼓点动效":"Beat effect","整体放大回弹":"Zoom and rebound","歌词触发频段（%）":"Lyric trigger range (%)","灯光触发频段（%）":"Light trigger range (%)","整体弹跳 + 字块抖动":"Bounce and shake words","整体弹跳":"Bounce entire layout","字块抖动":"Shake words","关闭":"Off","鼓点力度（%）":"Beat strength (%)","鼓点环境光":"Ambient beat lighting","画布大小（%）":"Canvas size (%)","显示翻译":"Show translation","当前唱词发光":"Glow on active word","跟随播放器主题色":"Use player theme colors","流动字幕 · 简单配置版":"Lyrics Motion · Simple","运镜预设":"Camera preset","一镜到底":"One Take","一镜到底连续穿行于多句歌词之间。跟随唱词逐句构图，镜头追随当前唱词。":"One Take moves continuously across lines. Follow Words tracks the active word in a new layout for each line.","播放效果":"Playback","构图混乱程度（%）":"Layout randomness (%)","前句留影不透明度（%）":"Previous line opacity (%)","一镜到底 · 专属":"One Take only","留影时长（毫秒，含退场）":"Trail duration incl. exit (ms)","留影消失动画":"Trail exit","跟随唱词 · 专属":"Follow Words only","音乐响应":"Music response","外观":"Appearance","仅在「一镜到底」生效。设为 0 关闭留影。":"One Take only. Set to 0 to disable trails.","仅在「一镜到底」生效。从下一句起唱算起，设为 0 关闭留影。":"One Take only. Starts when the next line begins. Set to 0 to disable trails.","仅在「一镜到底」开启留影时生效。":"One Take only, with trails enabled.","仅在「跟随唱词」生效。相邻两句有匹配词时才尝试继承，设为 0 关闭。":"Follow Words only. Applies when adjacent lines share a word. Set to 0 to disable.","仅在开启鼓点动效时生效。0% 只听低音，50% 加入中频，100% 包含高频。":"Requires a beat effect. 0% detects bass only, 50% adds mids, and 100% includes treble.","仅在开启鼓点环境光时生效。0% 只听低音，50% 加入中频，100% 包含高频。":"Requires beat lighting. 0% detects bass only, 50% adds mids, and 100% includes treble.","仅在「跟随唱词」生效。「一镜到底」使用连续运镜。":"Follow Words only. One Take uses continuous movement."};
 function zh(t){
  const poster=t.startsWith('海报 · ');
  const translation=english[poster?t.slice('海报 · '.length):t];
@@ -19,6 +19,19 @@ const select=(key,title,items,help)=>({key,type:'select',label:zh(title),default
 const knob=(key,title,min,max,step,defaultValue)=>({key,label:zh(title),type:'number',min,max,step,defaultValue});
 const flag=(key,title,defaultValue)=>({key,label:zh(title),type:'boolean',defaultValue});
 const group=(title,...items)=>items.map(item=>({...item,group:zh(title)}));
+const note=(field,help)=>({...field,description:zh(help)});
+const trailFields=[
+ note(knob('trail','前句留影不透明度（%）',0,50,5,25),'仅在「一镜到底」生效。设为 0 关闭留影。'),
+ note(knob('trailMs','留影时长（毫秒，含退场）',0,5000,50,1000),'仅在「一镜到底」生效。从下一句起唱算起，设为 0 关闭留影。'),
+ note(select('trailExit','留影消失动画',[['fade','渐隐'],['blur','模糊渐隐'],['shrink','缩小渐隐'],['cut','直接消失']]),'仅在「一镜到底」开启留影时生效。')];
+const carryChance=note(knob('inheritChance','共词继承概率（%）',0,100,5,30),'仅在「跟随唱词」生效。相邻两句有匹配词时才尝试继承，设为 0 关闭。');
+const bandRange=(key,title,help)=>note(knob(key,title,0,100,5,0),help);
+const beatFields=[
+ select('beatMode','鼓点动效',[['both','整体弹跳 + 字块抖动'],['bounce','整体弹跳'],['shake','字块抖动'],['scale','整体放大回弹'],['off','关闭']]),
+ knob('power','鼓点力度（%）',0,150,5,70),
+ bandRange('beatBand','歌词触发频段（%）','仅在开启鼓点动效时生效。0% 只听低音，50% 加入中频，100% 包含高频。'),
+ flag('flash','鼓点环境光',true),
+ bandRange('lightBand','灯光触发频段（%）','仅在开启鼓点环境光时生效。0% 只听低音，50% 加入中频，100% 包含高频。')];
 
 const settings=[
  ...group('播放效果',
@@ -27,21 +40,18 @@ const settings=[
   knob('smooth','镜头平滑度（%）',0,100,5,50),
   knob('camAmount','镜头移动强度（%）',0,100,5,65),
   knob('zoom','画布大小（%）',60,140,5,110)),
- ...group('一镜到底 · 专属',
-  {...knob('trail','前句留影不透明度（%）',0,50,5,25),description:zh('数值越大，上一句越清晰。设为 0 关闭留影。')},
-  knob('trailMs','留影时长（毫秒，含退场）',0,5000,50,1000),
-  select('trailExit','留影消失动画',[['fade','渐隐'],['blur','模糊渐隐'],['shrink','缩小渐隐'],['cut','直接消失']])),
+ ...group('一镜到底 · 专属',...trailFields),
  ...group('跟随唱词 · 专属',
-  select('transition','句子转场',[['none','直接切换'],['fade','淡出淡入'],['push','上推'],['zoom','推近']]),
-  {...knob('inheritChance','共词继承概率（%）',0,100,5,30),description:zh('相邻歌词有匹配词时，优先继承句尾，其次从句尾接到句首。设为 0 关闭。')}),
- ...group('音乐响应',knob('power','鼓点力度（%）',0,150,5,70),flag('flash','鼓点环境光',true)),
+  select('transition','句子转场',[['none','直接切换'],['fade','淡出淡入'],['push','上推'],['zoom','推近']],'仅在「跟随唱词」生效。「一镜到底」使用连续运镜。'),
+  carryChance),
+ ...group('音乐响应',...beatFields),
  ...group('外观',flag('translation','显示翻译',true),flag('glow','当前唱词发光',true),
   flag('palette','跟随播放器主题色',false))
 ];
 // 只接受当前面板的设置，旧的勾选池、镜头细项和风格预设不参与合并。
 function options(raw){
  const r={layout:'auto',enter:'mixed',fontScale:1,direction:'auto',travelMs:750,roll:6,
-  pullback:30,reactivity:60,beatMode:'both',inheritMatch:'edges',panel:false};
+  pullback:30,reactivity:60,interludeInfo:true,inheritMatch:'edges'};
  for(const s of settings){
   const v=raw[s.key];
   r[s.key]=s.type==='number'&&Number.isFinite(v)?Math.max(s.min,Math.min(s.max,v)):
@@ -63,8 +73,9 @@ function mount(container,ctx,themeApi){
  sheet.textContent=styles+`
  .paper{position:absolute;inset:0;isolation:isolate;overflow:hidden;--accent:#ff4d6d;--text:#f4f1ea;color:var(--text);font:normal 16px sans-serif;direction:ltr}
  *{margin:0;padding:0;box-sizing:border-box}
- #stage,#mgl,#mgpan,#rig,#plane,#memory,#beat{position:absolute;inset:0}
- #plane,#beat{transform-origin:center}
+ #stage,#mgl,#rig,#plane,#memory,#beat,#breakFrame{position:absolute;inset:0}
+ #breakFrame{z-index:2}
+ #rig,#plane,#beat{transform-origin:center}
  .tracking .cam{animation:none}
  .tracking #mgl{contain:none;overflow:visible}
  .tracking #rig{clip-path:inset(0 0 var(--reserve,0px) 0)}
@@ -72,10 +83,15 @@ function mount(container,ctx,themeApi){
  .tracking #memory{z-index:0}.tracking #beat{z-index:1}
  .tracking #memory :is(.mgcur,.ghost){visibility:hidden}
  #translation{position:absolute;bottom:3%;left:7%;width:86%;text-align:center;font:italic 500 var(--sub) Georgia,'Microsoft YaHei',serif;line-height:1.25;text-wrap:balance;overflow:hidden;max-height:2.55em;text-shadow:0 2px 10px #0008}
- .hasInfo #translation{left:26%;width:62%}
- #songInfo{position:absolute;left:3%;bottom:3%;width:21%;font:600 var(--sub)/1.35 'Microsoft YaHei UI',sans-serif;text-shadow:0 2px 10px #0008}
- #songInfo>*{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#songInfo small{display:block;font-size:.7em;font-weight:400;opacity:.72;letter-spacing:.06em}
- .mgLight :is(#translation,#songInfo){color:#13131b;text-shadow:none}
+ .breakInfo{position:absolute;top:49%;left:9%;width:82%;transform:translateY(-50%);text-align:center;font:750 1em/1.18 var(--lyricFamily);text-shadow:0 .025em .12em #0005}
+ .breakInfo.wideBeat{left:12%;width:76%}
+ .day .breakInfo{text-shadow:none}
+ .breakInfo>*{overflow-wrap:anywhere;text-wrap:balance}
+ .breakInfo small{display:block;margin-top:.9em;font-size:max(12px,.38em);font-weight:650;line-height:1.36;opacity:.78}
+ .breakInfo.compact>*{display:-webkit-box;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:4}
+ .breakInfo.compact small{-webkit-line-clamp:2}
+ .breakInfo>:empty{display:none}
+ .breakInfo>div{color:var(--text)}
  .still *{transition:none!important;animation:none!important}.still .on{clip-path:none!important}.still .l{translate:none!important;rotate:none!important;scale:1!important;opacity:1!important}
  .fixed .cam,#memory .cam{animation:none}
  .ws.hot:not(.ghost .ws){color:var(--accent);-webkit-text-stroke-color:var(--accent)}.acc .ws.hot{color:var(--text)}
@@ -89,13 +105,18 @@ function mount(container,ctx,themeApi){
  const $=id=>shadow.getElementById(id);
  function add(id,parent=root,tag='div'){const e=document.createElement(tag);e.id=id;parent.appendChild(e);return e}
  const light=add('light',root,'canvas');light.width=light.height=256;
- add('mgpan');const rig=add('rig'),plane=add('plane',rig),memory=add('memory',plane),beat=add('beat',plane),stage=add('stage',beat);add('mgl',beat);add('mgtop');
- const sub=add('translation'),info=add('songInfo');memory.setAttribute('aria-hidden','true');
+ const rig=add('rig'),plane=add('plane',rig),memory=add('memory',plane),beat=add('beat',plane),stage=add('stage',beat);add('mgl',beat);
+ const sub=add('translation'),breakFrame=add('breakFrame',plane),info=add('songInfo',breakFrame);
+ info.className='breakInfo';info.hidden=true;memory.setAttribute('aria-hidden','true');
  let W=1,H=1,position=0,dead=false,raf=null,epoch=0,lastTime,stamp,paused=false,config='',dirty=true,opts=defaults;
- const S={idx:-99,cur:null,lines:[],title:String(ctx.song?.name||ctx.seed||''),artist:(Array.isArray(ctx.song?.artists)?ctx.song.artists:[]).map(a=>a.name||a).join(' / '),playing:false,react:.6,camAmt:65,flashes:true};
- add('songTitle',info).textContent=ctx.song?.name||'';add('singer',info,'small').textContent=S.artist;
+ const song=ctx.song||{},clock=ctx.lyricTime||ctx.currentTime;
+ const songTitle=String(song.name||song.title||'').trim();
+ const artist=(Array.isArray(song.artists)?song.artists:[song.artist]).map(a=>typeof a==='string'?a.trim():a?.name).filter(Boolean).join(' / ');
+ const S={idx:-99,cur:null,lines:[],title:songTitle||String(ctx.seed||''),artist,playing:false,react:.6,camAmt:65,flashes:true};
+ const titleEl=add('songTitle',info),singerEl=add('singer',info,'small');
+ const titleBeat={spans:[{el:titleEl},{el:singerEl}],shaking:false};
  const pos=()=>position,sectionChange=sec=>{S.sec=sec};
- const AU={low:0,mid:0,vocal:0,dist:0,lastKick:-1000,ev:{kick:0,drop:0,hat:0}};
+ const AU={low:0,mid:0,vocal:0,dist:0,ev:{kick:0,drop:0,hat:0}};
  const deferred=new Set();let playMs=0;
  function later(fn,ms){if(!dead)deferred.add({fn,due:playMs+ms})}
  function afterTurn(fn){const v=epoch;queueMicrotask(()=>{if(!dead&&v===epoch)fn()})}
@@ -774,8 +795,8 @@ function retire(c){
    layoutFor() picks them like any other layout; this engine draws them in its own layer (#mgl, same area and
    section region as the kinetic text). The rest of the wallpaper sees a small stand-in object (S.cur.mg), so clock,
    song card, self-heal and sync keep working. Transforms + opacity only. */
-const MG={on:true,n:0,dir:1,last:[],outgoing:null,panel:'none',panelEl:null,prevRapid:false,chorusN:0,verseN:0,inChorus:false,afterBreak:true,song:''};
-const MGL=$('mgl'),MGPAN=$('mgpan'),MGTOP=$('mgtop');
+const MG={on:true,dir:1,last:[],outgoing:null,prevRapid:false,chorusN:0,verseN:0,inChorus:false,afterBreak:true,song:''};
+const MGL=$('mgl');
 const MG_LH={'mg-big':.9,'mg-blk':.98,'mg-mono':1.3,'mg-mono2':1.3};
 const mgC=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),mgOX=x=>x>=1?1:1-Math.pow(2,-10*x),
   mgBack=x=>{const c=1.4,c3=c+1;return 1+c3*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
@@ -783,12 +804,7 @@ const MG_STOP=new Set('a an the and or but to of in on at for with my your our h
 function mgDiv(cls,css,parent){const d=document.createElement('div');d.className=cls;if(css)d.style.cssText=css;if(parent)parent.appendChild(d);return d}
 function mgRand(seed){let s=(seed>>>0)||1;return()=>{s=(s*16807)%2147483647;return s/2147483647}}
 function mgHash(t){let h=7;for(const ch of String(t))h=(h*31+ch.codePointAt(0))>>>0;return h}
-// colours for the current panel
-function mgInk(panel){
-  if(panel==='accent')return{text:'#0b0b0d',key:'#f4f1ea',bar:'#0b0b0d',line:'#0b0b0d',soft:'rgba(11,11,13,.55)',hl:'#f4f1ea',box:'#0b0b0d',boxText:'#f4f1ea'};
-  if(panel==='paper')return{text:'#0b0b0d',key:'var(--accent)',bar:'var(--accent)',line:'#0b0b0d',soft:'rgba(11,11,13,.5)',hl:'var(--accent)',box:'#0b0b0d',boxText:'#efece6'};
-  return{text:'var(--text)',key:'var(--accent)',bar:'var(--accent)',line:'var(--text)',soft:'rgba(244,241,234,.5)',hl:'var(--accent)',box:'var(--text)',boxText:'#0b0b0d'};
-}
+  const posterInk={text:'var(--text)',key:'var(--accent)',bar:'var(--accent)',line:'var(--text)',soft:'rgba(244,241,234,.5)',hl:'var(--accent)',box:'var(--text)',boxText:'#0b0b0d'};
 // safe area: keeps clear of the song card at the bottom-left
 function mgSafe(){const w=W,h=H;let bot=h*Math.max(.3,.88-(0));const inf=$('info');
   try{if(S.showInfo&&inf&&inf.offsetParent){const r=inf.getBoundingClientRect(),m=MGL.getBoundingClientRect(),sx=m.width/Math.max(1,w);
@@ -983,12 +999,11 @@ function mgPick(c,rnd){
   const fresh=pool.filter(x=>!MG.last.includes(x));const p=(fresh.length?fresh:pool);
   return p[Math.floor(rnd()*p.length)];
 }
+// ---------- transitions (time-based, short) ----------
 function mgGone(el,ms){later(()=>{try{el.remove()}catch(e){}},ms)}
 function mgSection(i){
   const L=i>=0?S.lines[i]:null;
-  if(MG.song!==S.title||MG.nLines!==S.lines.length){MG.song=S.title;MG.nLines=S.lines.length;MG.chorusN=0;MG.verseN=0;MG.inChorus=false;MG.afterBreak=true;MG.panelRun=false;
-    // songs where most lines repeat (chant/rap hooks everywhere): no colour takeover, or the whole song would be one flat colour
-    const tl=S.lines.filter(l=>l.text);MG.chFrac=tl.length?tl.filter(l=>l.chorus).length/tl.length:0;
+  if(MG.song!==S.title||MG.nLines!==S.lines.length){MG.song=S.title;MG.nLines=S.lines.length;MG.chorusN=0;MG.verseN=0;MG.inChorus=false;MG.afterBreak=true;
     // steady sections: one odd line inside a chorus keeps the chorus going, a chorus of a single line doesn't count
     const c=S.lines.map(l=>!!(l&&l.text&&l.chorus)),n=c.length,tx=k=>!!(S.lines[k]&&S.lines[k].text);
     for(let k=1;k<n-1;k++)if(!c[k]&&tx(k)&&c[k-1]&&c[k+1])c[k]=true;
@@ -997,18 +1012,14 @@ function mgSection(i){
   const isCh=!!(L&&MG.chS&&MG.chS[i]),chorusStart=isCh&&!MG.inChorus,chorusEnd=!isCh&&MG.inChorus;
   if(chorusStart)MG.chorusN++;if(!isCh&&(chorusEnd||MG.afterBreak))MG.verseN++;
   const secChange=chorusStart||chorusEnd||MG.afterBreak;MG.inChorus=isCh;MG.afterBreak=false;
-  // chorus = colour takeover on every monitor (not in chant/hook-everywhere songs, not with the Echo side screen)
-  if(chorusStart)MG.panelRun=S.choreo&&S.chorusBg!==false&&MG.chFrac<=.75;if(!isCh)MG.panelRun=false;
   const label=chorusStart?'副歌 '+String(MG.chorusN).padStart(2,'0'):secChange?'主歌 '+String(MG.verseN).padStart(2,'0'):'';
-  return{L,isCh,chorusStart,secChange:secChange&&i>0,label,panel:MG.panelRun?(MG.chorusN%2?'accent':'paper'):'none'};
+  return{L,isCh,label};
 }
 function mgRetire(c){const sh=c.shot;if(!sh||!sh.el.isConnected)return;MG.outgoing=sh;
   afterTurn(()=>{if(MG.outgoing===sh){MG.outgoing=null;try{sh.el.animate([{opacity:1},{opacity:0}],{duration:120,fill:'forwards'})}catch(e){}mgGone(sh.el,140)}})}
 // the kinetic line that was on screen leaves quickly when a shot takes over
 function mgKineticOut(){for(const g of stage.querySelectorAll('.grp')){if(g.dataset.mgOut)continue;g.dataset.mgOut=1;
   try{g.animate([{opacity:getComputedStyle(g).opacity},{opacity:0}],{duration:140,fill:'forwards'})}catch(e){g.style.opacity=0}later(()=>{try{g.remove()}catch(e){}},170)}}
-// a kinetic line: only keeps the section/panel state in step (kinetic text is re-inked by CSS on a coloured panel)
-function mgKinetic(sec){root.classList.remove('mgShot');}
 function mgShow(i,words,times,t0,nextT,text,sec,forced){
   const L=sec.L;
   const n=words.length,dur=Math.max(.2,(nextT||t0+4)-t0),wps=n/Math.max(.35,dur);
@@ -1018,19 +1029,19 @@ function mgShow(i,words,times,t0,nextT,text,sec,forced){
   // key word: the longest meaningful word (song title words win)
   const tw=new Set(String(S.title||'').toLowerCase().split(/\s+/));let key=0,kb=-1;
   words.forEach((w,k)=>{const lw=w.toLowerCase().replace(/[^\p{L}\p{N}]/gu,'');let sc=lw.length+(MG_STOP.has(lw)?-6:0)+(tw.has(lw)?4:0);if(sc>kb){kb=sc;key=k}});
-  const panel=sec.panel,ink=mgInk(panel);
+  const ink=posterInk;
   const calm=(L&&L.sec&&L.sec.type==='bridge')||(S.moodOn&&S.mood&&S.mood.intensity<.33)||S.theme==='smooth';
   const c={words,times:times.map(t=>t<-1e8?-1e9:t),t0,dur,n,key,ink,box:mgSafe(),rtl,cjk,rapid,instant,chorus:sec.isCh,calm,label:S.choreo?sec.label:'',text,
-    secChange:sec.secChange,chorusStart:sec.chorusStart,rnd,k:S.lineCtx&&S.lineCtx.k,split:!rtl&&n<=2&&[...words.join('')].length<=14};
+    rnd,k:S.lineCtx&&S.lineCtx.k,split:!rtl&&n<=2&&[...words.join('')].length<=14};
   const type=forced&&MG_SHOTS[forced]?forced:mgPick(c,rnd);
-  const el=mgDiv('mgs','',MGL),sh={el,items:[],deco:[],type,t0,drift:0};root.classList.add('mgShot');
+  const el=mgDiv('mgs','',MGL),sh={el,items:[],deco:[],type,t0,drift:0};
   try{MG_SHOTS[type](sh,c)}catch(e){el.innerHTML='';sh.items=[];sh.deco=[];MG_SHOTS.rapid(sh,{...c,instant:true})}
   if(MG.outgoing){
     MG.hold?.el.remove();
     MG.hold={el:MG.outgoing.el,until:Math.min(pos()+.8,c.instant?t0:Math.min(...c.times.filter(x=>x>-1e8),t0+9))};
     MG.outgoing=null;
   }
-  MG.prevRapid=rapid;MG.last=[type,MG.last[0]].filter(Boolean);MG.n++;MG.lastType=type;
+  MG.prevRapid=rapid;MG.last=[type,MG.last[0]].filter(Boolean);MG.lastType=type;
   if(rnd()<.3&&!rapid)MG.dir=-MG.dir;
   if(L&&S.lineCtx&&S.lineCtx.adlib&&!rapid){const a=mgItem(sh,'('+S.lineCtx.adlib+')',0,c.box.y,Math.max(12,H*.024),'mg-mono',{color:ink.soft,t:t0+.4,kind:'side',dir:-1,keep:true});a.m.style.left=(c.box.x+c.box.w-a.w)+'px'}
   return{mg:true,shot:sh,U:[],spans:[],P:[],g:el,noHot:true,noCanvas:true};
@@ -1080,7 +1091,6 @@ function showLine(i){
     const gapAfter=!next||!next.text||next.t-L.t>4.5;
     let st=i;while(st>0&&S.lines[st-1].text&&S.lines[st].t-S.lines[st-1].t<=3.2)st--;
     S.lineCtx={i,first:gapBefore&&!gapAfter,last:gapAfter&&!gapBefore,k:i-st,dur:next?next.t-L.t:0,chorus:!!L.chorus,rep:L.rep||0,adlib:L.adlib||null,adlibOnly:!!L.adlibOnly,text:L.text};
-    if(!L.text){S.region=null;showBreak(t0);return}
     if(S.choreo&&L.sec){const k0=S.sec&&(S.sec.type+S.sec.num),k1=L.sec.type+L.sec.num;if(k0!==k1)sectionChange(L.sec);else S.sec=L.sec;S.region=regionRect()}
     else{S.sec=null;S.region=null}
     words=L.groups;
@@ -1094,7 +1104,7 @@ function showLine(i){
     if(S.kindAt&&S.kindSong===S.title)S.kindAt[i]=lay&&MGLAY[lay]?'m':'k';
     if(lay&&MGLAY[lay]){S.prevLay=lay;S.lastComp=lay;mgKineticOut();
       S.cur=posterShow(i,words,times,t0,nT,S.lines[i].text,sec,MGLAY[lay]);return}
-    mgKinetic(sec)}
+  }
   S.carryFrom=S.carryFrom||null;
   // a line repeated straight after itself (or mostly the same words) gets a fresh look instead of words sliding in place
   if(S.carryFrom&&i>0&&S.lines[i-1]&&S.lines[i-1].text){const k=t=>t.toLowerCase().replace(/[^\p{L}\p{N} ]/gu,'').split(/\s+/).filter(Boolean),
@@ -1102,16 +1112,6 @@ function showLine(i){
   S.cur=build(words,times,t0,i>=0&&S.lines[i+1]?S.lines[i+1].t-t0:S.lines[i].end-t0);S.carryFrom=null;
 
   
-}
-function showBreak(t0){
-  MG.afterBreak=true;MG.brkN=(MG.brkN||0)+1;MG.inChorus=false;MG.panelRun=false;
-  root.classList.remove('mgShot');
-  const words=[S.title||'♪',S.artist||''].filter(Boolean);S.lineCtx={k:0};
-  const units=inScreen(S.scene,()=>{const f='f-serif',m=measure(words[0],f),fs=Math.min(100*W*.5/m.w,H*.16),th=m.h*fs/100;
-    const us=[{ids:[0],font:f,fs,x:W/2,y:H*.48,r:0,mods:'ghost',op:.7,from:{x:W/2,y:H*.5,r:0,s:1}}];
-    if(words[1]){const mf=Math.min(H*.03,100*W*.4/measure(words[1],'f-mono').w);us.push({ids:[1],font:'f-mono',fs:mf,x:W/2,y:H*.48+th/2+mf*1.6,r:0,mods:'',op:.6,from:{x:W/2,y:H*.5+th,r:0,s:1}})}
-    return us});
-  const th0=S.theme;S.theme='fade';S.cur=build(words,words.map(()=>-1e9),t0,0,units);S.theme=th0;S.cur.noHot=true;S.cur.isBreak=true;
 }
 S.choreo=true;S.sec=null;S.region=null;
 const SCENES={
@@ -1224,9 +1224,9 @@ function runFx(now){
   const ev=AU.ev;
   // base glow: bass breathes it, heavy/distorted sections push it brighter
   const heat=Math.min(1,AU.dist*1.6);
-  const scf=sceneOf(),chorusBoost=S.lineCtx&&S.lineCtx.chorus?.12:0,brk=S.cur&&S.cur.isBreak?-.05:0,lm=scf?scf.light:1;
+  const scf=sceneOf(),chorusBoost=S.lineCtx&&S.lineCtx.chorus?.12:0,lm=scf?scf.light:1;
   // 'Light bursts + swells' off: the light stays steady (no bass breathing, kick swells or bursts)
-  const base=S.flashes===false?Math.max(.06,.18*lm).toFixed(2):Math.min(1,Math.max(.06,(.18+AU.low*AU.low*.35*R+heat*.3*R+chorusBoost*R+brk)*lm)).toFixed(2);
+  const base=S.flashes===false?Math.max(.06,.18*lm).toFixed(2):Math.min(1,Math.max(.06,(.18+AU.low*AU.low*.35*R+heat*.3*R+chorusBoost*R)*lm)).toFixed(2);
   if(base!==S.fxBase){S.fxBase=base;if(!S.fxAnim)L.style.opacity=base}
   // bg also lifts a little with bass/heat
   const bg=Math.min(1,(.42+AU.low*.25*R+heat*.2*R)*(scf?scf.bg:1)).toFixed(2);if(bg!==S.fxBg){S.fxBg=bg;}
@@ -1245,7 +1245,7 @@ function runFx(now){
  function tick(p,now,settle){
    const c=S.cur;if(!c)return;
   if(c.mg){mgTick(p,now);return}
-  const kickNow=S.moodOn&&now-AU.lastKick<40;
+  const kickNow=S.moodOn&&now-wordBeat.last<40;
   for(const u of c.U){if(u.lead==null)u.lead=entryLead(u);const on=(p+u.lead>=u.t||(kickNow&&!u.on&&u.t-p<.12+u.lead&&u.t-p>0));if(on!==u.on){u.on=on;
     if(on&&u.kf){u.el.style.opacity=u.op;u.el.classList.add('on');const a=u.el.animate(u.kf,{duration:u.kfDur,fill:'forwards'});
       a.onfinish=()=>{u.el.style.transform=u.final;a.cancel()};
@@ -1398,13 +1398,14 @@ function runFx(now){
    const start=Math.min(T,Math.max(T-d*.56,earliest));
    const span=Math.max(.04,(S.lines[n.next]?.t??n.end)-T),gap=Math.max(.04,(n.wt[1]??T+span)-T);
    const end=T+Math.min(span*.44,Math.max(.16,gap*.83),d-(T-start));
-   const dir=opts.direction==='auto'?path[(S.idx+routeSeed)%path.length]:opts.direction;
+   const index=r.interlude?r.line.next:S.idx;
+   const dir=opts.direction==='auto'?path[(index+routeSeed)%path.length]:opts.direction;
    const [x,y]=sides[dir],v=focusAt(r,start),extent=x?W:r.height;
    const remaining=x?x*((x>0?r.x1:r.x0)+r.ox-v.x):y*((y>0?r.y1:r.y0)+r.oy-v.y);
    // 尾音紧贴下句时缩短横移距离，剩余行程在新句开头完成，而不是硬切。
    const at=ease((T-start)/(end-start));
    const dist=Math.min(extent*1.03,Math.max(extent*.59,remaining+extent*.41),extent*.38/Math.max(.01,1-at));
-   const sign=hashStr(S.title+'|turn|'+S.idx)%2?1:-1;
+   const sign=hashStr(S.title+'|turn|'+index)%2?1:-1;
    return {start,T,end,v,x,y,sign,tx:v.x+x*dist,ty:v.y+y*dist};
  }
  function onMove(m,p,r){
@@ -1458,10 +1459,24 @@ function runFx(now){
    // 避免原稿再做一次退场、补字、清屏或转场。
    S.cur=null;deferred.clear();epoch++;MG.hold=MG.outgoing=null;
  }
+ // 间奏与唱词共用画布、接镜曲线和相机平滑。歌名和歌手使用同一个居中取景点。
+ function startBreakTrack(line){
+   const incoming=track?.outgoing,cx=W/2,cy=H/2,h=info.offsetHeight;
+   const ox=incoming?incoming.tx-cx:0,oy=incoming?incoming.ty-cy:0;
+   const r={interlude:true,line,next:S.lines[line.next],until:line.end,incoming,
+     height:H,cx,cy,ox,oy,scale:1,full:1,amount:0,lastP:track?.lastP,
+     x0:W*.09,x1:W*.91,y0:cy-h/2,y1:cy+h/2,
+     a:[{t:line.t,x:cx,y:cy,w:W*.82,h}]};
+   breakFrame.style.transform='translate3d('+ox+'px,'+oy+'px,0)';
+   r.outgoing=nextMove(r);track=r;
+   rig.style.removeProperty('--reserve');
+   root.dataset.targets='1';
+ }
  function startTrack(line){
    // 跟词仅平滑句内移动。旧句的取景已交给留影层，新句从自己的首词开始。
    if(!S.long)smooth=null;
-   const c=S.cur,next=S.lines[line.next],incoming=track?.outgoing;
+   const c=S.cur,incoming=track?.outgoing;
+   const next=S.long&&opts.interludeInfo&&!opts.preview&&line.interlude||S.lines[line.next];
    const r={...anchors(c),line,next,until:next?.t??line.end,height:S.usable,ox:0,oy:0,incoming,lastP:null};
    if(incoming){
      const first=focusAt(r,line.t);
@@ -1486,8 +1501,9 @@ function runFx(now){
    const v=glide(target,dt);
    const tr=`translate3d(${W/2}px,${v.view.toFixed(3)}px,0) rotate(${v.angle.toFixed(3)}deg) scale(${v.z.toFixed(6)}) translate3d(${(-v.x).toFixed(3)}px,${(-v.y).toFixed(3)}px,0)`;
    if(tr!==r.last){plane.style.transform=tr;r.last=tr}
+   if(r.interlude)return;
    const phase=move?'moving':'sing';if(root.dataset.phase!==phase)root.dataset.phase=phase;
-   // 间奏只降低亮度，不扔掉世界坐标。翻译与歌名始终钉在屏幕上。
+   // 短空档只降低歌词亮度，保留世界坐标。
    const idle=S.long&&r.next?ease((p-Math.max(r.line.voiceEnd,r.a.at(-1).t)-1.6)/1.1):0;
    const fade=1-idle*.84;
    if(r.fade!==fade){S.cur.g.style.opacity=String(fade);sub.style.opacity=String(1-idle);r.fade=fade}
@@ -1610,32 +1626,88 @@ function runFx(now){
    c.node.style.transform='translate3d('+x+'px,'+y+'px,0) translate(-50%,-50%) rotate('+angle+'rad) scale('+z+')';
  }
 
-  let fast,slow,prev,armed=true,energy=0,hit=0;
+  // 每个频段单独跟踪突起，持续的低音不会吞掉中高频瞬态。
+ const bands=['bass','lowMid','mid','vocal','treble'];
+ const levels=bands.map(()=>0);
+ function detector(){
+   return {last:-Infinity,filters:bands.map(()=>({fast:null,slow:0,prev:0,armed:true,gain:0}))};
+ }
+ const wordBeat=detector(),lightBeat=detector();
+ let energy=0,hit=0;
+ function resetBeats(){
+   energy=hit=AU.ev.kick=AU.low=AU.mid=AU.vocal=0;
+   wordBeat.last=lightBeat.last=-Infinity;
+   for(const path of [wordBeat,lightBeat])for(const b of path.filters){b.fast=null;b.armed=true}
+ }
+ function setRange(path,value){
+   const range=Number.isFinite(value)?Math.max(0,Math.min(100,value)):0;
+   if(path.range===range)return;
+   path.range=range;
+   // 0% 保留旧版低音检测。每增加 25% 渐进加入一个更高的频段。
+   path.filters.forEach((b,i)=>{
+     const gain=i===0?1:unit(range/25+1-i);
+     if(b.gain!==gain){b.gain=gain;b.fast=null;b.armed=true}
+   });
+ }
+ function detect(path,now,dt,attack,release,sensitivity){
+   let peak=0;
+   for(let i=0;i<bands.length;i++){
+     const b=path.filters[i];if(!b.gain)break;
+     const value=levels[i]*b.gain;
+     if(b.fast===null){b.prev=b.fast=b.slow=value;continue}
+     b.fast+=(value-b.fast)*attack;b.slow+=(value-b.slow)*release;
+     const rise=value-b.prev;b.prev=value;
+     if(b.fast-b.slow<.028)b.armed=true;
+     if(b.armed&&value>.13/sensitivity&&rise>.001*dt/sensitivity&&b.fast-b.slow>(.045+b.slow*.09)/sensitivity){
+       peak=Math.max(peak,value-b.slow);b.armed=false;
+     }
+   }
+   if(!peak||now-path.last<=180)return 0;
+   path.last=now;
+   return opts.power*.01*Math.min(1,peak*1.7);
+ }
+ function readLevels(){
+   const a=ctx.audio?.getBands?.();
+   if(a&&(Number.isFinite(a.bass)||bands.some(key=>Number.isFinite(a[key])))){
+     for(let i=0;i<bands.length;i++)levels[i]=Number.isFinite(a[bands[i]])?unit(a[bands[i]]):0;
+     return;
+   }
+   // 旧接口只提供字节频谱，跳过直流分量，再按低到高分组。
+   const f=ctx.audio?.getSpectrum?.(),n=f?.length||0;
+   let start=1;
+   for(let i=0;i<bands.length;i++){
+     const end=i===4?n:Math.min(n,1+Math.round(Math.min(8,(n-1)/16)*2**i));
+     let sum=0;for(let j=start;j<end;j++)sum+=f[j];
+     levels[i]=end>start?unit(sum/(255*(end-start))):0;
+     start=end;
+   }
+ }
  function audio(now,dt){
-   const a=ctx.audio?.getBands?.();let low=a?.bass;
-   if(!Number.isFinite(low)){
-     const f=ctx.audio?.getSpectrum?.();low=0;const n=Math.min(8,(f?.length||0)-1);for(let j=1;j<=n;j++)low+=f[j]/(255*n);
-   }
-   AU.low=low;AU.mid=a?.mid||0;AU.vocal=a?.vocal||0;
-   const power=unit(ctx.audio?.getPower?.()??(.7*low+.3*AU.mid));
+   readLevels();
+   AU.low=levels[0];AU.mid=levels[2];AU.vocal=levels[3];
+   const power=unit(ctx.audio?.getPower?.()??(.7*AU.low+.3*AU.mid));
    energy+=(power-energy)*(1-Math.exp(-dt/(power>energy?90:300)));
-   if(fast==null){prev=fast=slow=low;return}
-   fast+=(low-fast)*(1-Math.exp(-dt/28));slow+=(low-slow)*(1-Math.exp(-dt/390));
-   if(fast-slow<.028)armed=true;
+   if(!opts.power)return;
+   const attack=1-Math.exp(-dt/28),release=1-Math.exp(-dt/390);
    const bs=Number.isFinite(+opts.beatSens)&&opts.beatSens>0?opts.beatSens/100:1;
-   if(opts.beatMode!=='off'&&opts.power&&armed&&low>.13/bs&&low-prev>.001*dt/bs&&fast-slow>(.045+slow*.09)/bs&&now-AU.lastKick>180){
-     hit=opts.power*.01*Math.min(1,(low-slow)*1.7);AU.ev.kick=hit;AU.lastKick=now;armed=false;
+   if(opts.beatMode!=='off'){
+     const kick=detect(wordBeat,now,dt,attack,release,bs);
+     if(kick)hit=kick;
    }
-   prev=low;
+   if(opts.flash)AU.ev.kick=detect(lightBeat,now,dt,attack,release,bs);
  }
  function beatFrame(now){
-   const c=S.cur;if(!c)return;
-   const age=unit((now-AU.lastKick)/265),a=hit*(1-age)**2;
+   const c=activeBreak?titleBeat:S.cur;if(!c)return;
+   const elapsed=now-wordBeat.last,age=unit(elapsed/265),a=hit*(1-age)**2;
    const bounce=opts.beatMode==='bounce'||opts.beatMode==='both';
    const shake=opts.beatMode==='shake'||opts.beatMode==='both';
    const lift=bounce?a*Math.sin(age*6.6):0,press=bounce?a*Math.cos(age*8):0;
-   const base=1+S.react*energy*.023;
-   const tr=lift||press||base>1.0001?`translateY(${(-H*.049*lift).toFixed(2)}px) scale(${(base+.042*press+.027*lift).toFixed(4)},${(base-.065*press+.04*lift).toFixed(4)})`:'';
+   // 先快速放大，轻微回弹后精确归位。动画只读取播放中的时钟。
+   const t=unit((elapsed-36)/274);
+   const zoom=opts.beatMode==='scale'&&elapsed<310
+     ? hit*.16*(elapsed<36?1-(1-elapsed/36)**2:(1-t)**3*Math.cos(t*5.2)):0;
+   const base=1+S.react*energy*.023+zoom;
+   const tr=lift||press||Math.abs(base-1)>.0001?`translateY(${(-H*.049*lift).toFixed(2)}px) scale(${(base+.042*press+.027*lift).toFixed(4)},${(base-.065*press+.04*lift).toFixed(4)})`:'';
    // 无限画布上的鼓点以取景框为中心，不能绕几千像素外的世界原点缩放。
    if(tr!==S.beatTransform){rig.style.transform=tr;S.beatTransform=tr}
    // 不改写原有入场动画的 transform。最后一帧归零，避免留影卡在受力状态。
@@ -1643,7 +1715,7 @@ function runFx(now){
      c.shaking=!!a;const units=c.mg?c.shot.items:c.spans;
      for(let i=0;i<units.length;i++){
        const u=units[i],el=c.mg?u.m:u.el;
-       if(c.mg?u.t>position:!el.classList.contains('on'))continue;
+       if(!activeBreak&&(c.mg?u.t>position:!el.classList.contains('on')))continue;
        const k=(i*2.4+S.idx)*1.7,x=Math.sin(age*21+k),y=Math.cos(age*18+k*1.7);
        el.style.translate=a?`${(x*a*H*.011).toFixed(2)}px ${(y*a*H*.013).toFixed(2)}px`:'';
      }
@@ -1654,6 +1726,108 @@ function runFx(now){
    // 快切海报会整句入场，发光也要像镜头一样按原始词时间走，不能跟着章节编号走。
    let hot=null;for(const it of sh.items)if(!it.decor&&it.trackTime<=p&&(!hot||it.trackTime>hot.trackTime))hot=it;
    if(sh.hot!==hot){sh.hot?.inner.classList.remove('singing');hot?.inner.classList.add('singing');sh.hot=hot}
+ }
+
+  // 先合并连续的空行和占位符，再按音节结束时间识别没有占位符的间奏。
+ // 不依赖 getLineIndex()。不同音源在同一个空档可能返回上一句、空行或 -1。
+ function breakMarker(text){
+   if(!text)return true;
+   const label=text.replace(/[\s\u200b-\u200f\ufeff()[\]【】（）]/gu,'');
+   return !label||/^(?:[.…⋯。．｡·•♪♫♬♩🎶🎵~～—–-]+|间奏|間奏|纯音乐|純音樂|interlude|instrumental(?:break)?)$/iu.test(label);
+ }
+ function interludes(lines,duration){
+   const ranges=[];
+   let previousIndex=-1,marker=null;
+   for(let i=0;i<=lines.length;i++){
+     const current=lines[i],kind=current&&breakMarker(current.text);
+     if(kind){
+       current.breakAfter=previousIndex;
+       marker??=current;
+       continue;
+     }
+     // 只有歌词之间、明确标记或已知时长的长尾奏才进入歌曲信息页。
+     const previous=lines[previousIndex];
+     if(marker||previous&&(current||duration>0)){
+       const end=current?.t??(duration||lines[i-1].end);
+       let start=marker?.t??end;
+       if(previous){
+         let tail=previous.voiceEnd;
+         // 普通 LRC 可能把整句延长到下一句。只对没有独立末音时间的长行估时。
+         if(previous.lineOnly&&!marker&&(tail>=end-.08||previous.noEnd)){
+           const hold=Math.max(3.2,Math.min(6,1.2+previous.groups.length*.46));
+           tail=previous.t+hold;
+         }
+         // 逐词时间优先，避免占位符盖住长音。整句时间不可靠时优先用明确的空行。
+         if(!marker||!previous.lineOnly)start=tail;
+       }
+       // 看整段时长，不等十秒再弹出，也不扣除淡入淡出时间。
+       if(end-start>10+1e-9){
+         const span={start,t:start,end,next:current?i:-1,wt:[],voiceEnd:start,lastStart:start};
+         ranges.push(span);
+         if(previous)previous.interlude=span;
+       }
+     }
+     previousIndex=i;marker=null;
+   }
+   return ranges;
+ }
+ function lastBreak(t){
+   let lo=0,hi=breaks.length;
+   while(lo<hi){
+     const mid=(lo+hi)>>>1;
+     if(breaks[mid].start<=t)lo=mid+1;else hi=mid;
+   }
+   return breaks[lo-1];
+ }
+ function songInfo(center){
+   root.classList.toggle('interlude',center);
+   info.hidden=!center;
+   if(!center){
+     breakFrame.style.transform='';
+     titleBeat.shaking=false;titleEl.style.translate='';singerEl.style.translate='';
+     return;
+   }
+   info.classList.toggle('wideBeat',opts.beatMode==='scale'&&opts.power>100);
+   titleEl.textContent=songTitle||S.artist||'♪';
+   singerEl.textContent=songTitle&&S.artist!==songTitle?S.artist:'';
+   info.classList.remove('compact');
+   info.style.fontSize='';info.style.opacity='';
+   // 只在进入间奏、字体加载或窗口尺寸改变时测量，逐帧不读取布局。
+   let size=Math.min(W*.088,H*.15);
+   info.style.fontSize=size+'px';
+   for(let i=0;i<7;i++){
+     if(info.offsetHeight<=H*.65&&titleEl.offsetHeight<=size*1.18*4+.5)break;
+     if(size<=Math.min(20,H*.065))break;
+     size*=.86;info.style.fontSize=size+'px';
+   }
+   if(info.offsetHeight>H*.68)info.classList.add('compact');
+ }
+ function showBreak(span,dt,isPaused){
+   const entering=activeBreak!==span;
+   if(entering){
+     const join=S.long&&track&&S.cur&&track.next===span;
+     if(join)parkTrack(span.start);
+     if(S.idx!==-99||activeBreak)clear(!!join,!!S.cur);
+     activeBreak=span;
+     root.dataset.phase='interlude';
+     light.style.transform='translate('+W*.5+'px,'+H*.5+'px)';
+     light.style.setProperty('--lsz',Math.round(Math.max(H*1.7,700))+'px');
+     S.lsz=null;
+     songInfo(true);
+     if(S.long)startBreakTrack(span);
+   }
+   if(S.long){drawTrack(position);drawTrails(position)}
+   if(!isPaused||entering){
+     const exit=(span.end-position)/.2;
+     const fade=isPaused?1:unit(Math.min((position-span.start)/.24,exit));
+     info.style.opacity=String(fade*(2-fade));
+   }
+   if(!isPaused){
+     playMs+=dt;audio(playMs,dt);
+     if(opts.flash)runFx(playMs);
+   }
+   beatFrame(playMs);
+   syncPause(isPaused);
  }
 
  // 保留真实音节结束时刻，区分「唱完」与宿主设置的「这一行离开画面」。
@@ -1678,22 +1852,34 @@ function runFx(now){
    }
    const tail=timed.at(-1),lastStart=tail?.startTime??wt.at(-1)??t;
    const voiceEnd=tail?.endTime>lastStart?tail.endTime:line.endTime>lastStart?line.endTime:lastStart+.24;
-   return {text,t,end,groups,wt,lastStart,voiceEnd,chorus:!!line.isChorus||/chorus|副歌/i.test(line.songPart||''),translation:line.translation||''};
+   const lineOnly=!timed.length||(timed.length===1&&groups.length>1&&Math.abs(lastStart-t)<.08);
+   const noEnd=!(tail?.endTime>lastStart||line.endTime>lastStart);
+   return {text,t,end,groups,wt,lastStart,voiceEnd,lineOnly,noEnd,chorus:!!line.isChorus||/chorus|副歌/i.test(line.songPart||''),translation:line.translation||''};
  }
  S.lines=(ctx.lines||[]).map(prepare);
+ const songDuration=()=>Number(ctx.getDuration?.())||0;
+ let duration=songDuration(),breaks=interludes(S.lines,duration);
+ let activeBreak=null;
  const counts=new Map();for(const l of S.lines){l.rep=counts.get(l.text)||0;counts.set(l.text,l.rep+1)}
  for(const l of S.lines)if(l.text.length>=4&&counts.get(l.text)>1)l.chorus=true;
  markSections(S.lines);
  for(let i=S.lines.length-1,next=-1;i>=0;i--){S.lines[i].next=next;if(S.lines[i].groups.length)next=i}
- function clear(){
+ function clear(keepTrack=false,keepBeats=keepTrack){
+   if(activeBreak){activeBreak=null;songInfo(false)}
+   S.lineCtx=null;
    stopInheritance();checkedTrack=null;
-   epoch++;deferred.clear();for(const a of root.getAnimations({subtree:true}))a.cancel();
-   stage.replaceChildren();MGL.replaceChildren();MGTOP.replaceChildren();MGPAN.replaceChildren();sub.textContent='';
-   memory.replaceChildren();resetPlane();resetTrack();delete root.dataset.line;delete root.dataset.layout;
-   root.classList.remove('mgAcc','mgPaper','mgShot','mgLight');
+   epoch++;deferred.clear();
+   for(const a of root.getAnimations({subtree:true})){
+     if(!keepTrack||!memory.contains(a.effect?.target))a.cancel();
+   }
+   stage.replaceChildren();MGL.replaceChildren();sub.textContent='';
+   if(!keepTrack){memory.replaceChildren();resetPlane();resetTrack()}
+   if(!keepBeats)resetBeats();
+   delete root.dataset.line;delete root.dataset.layout;
    Object.assign(S,{cur:null,idx:-99,sec:null,region:null,prevLay:null,lastComp:null,lastTheme:null,fxAnim:false,fxLine:null,fxBase:null,beatTransform:'',kindAt:{}});
-   Object.assign(MG,{outgoing:null,hold:null,afterBreak:true,inChorus:false,panel:'none',nLines:null,chorusN:0,verseN:0,prevRapid:false,n:0,last:[],dir:1});
-   fast=null;armed=true;hit=energy=0;AU.lastKick=-1000;AU.ev.kick=AU.low=AU.mid=AU.vocal=0;light.style.opacity='0';
+   Object.assign(MG,{outgoing:null,hold:null,afterBreak:true,inChorus:false,nLines:null,chorusN:0,verseN:0,prevRapid:false,last:[],dir:1});
+   if(keepTrack)S.beatTransform=rig.style.transform;
+   light.style.opacity='0';
  }
  function apply(raw,theme,display){
    opts=options(raw);
@@ -1703,17 +1889,18 @@ function runFx(now){
    root.dataset.theme=S.theme;root.dataset.raw=String(raw.enter);
    S.long=opts.camera==='stream';
    root.classList.add('tracking');
-   S.chaos=opts.chaos/100;S.camAmt=opts.camAmount;S.react=opts.reactivity/100;S.chorusBg=opts.panel;S.flashes=opts.flash;
+   S.chaos=opts.chaos/100;S.camAmt=opts.camAmount;S.react=opts.reactivity/100;S.flashes=opts.flash;
    S.face=opts.face&&opts.face!=='auto'?opts.face:null;
    
    root.classList.toggle('noGlow',!opts.glow);root.classList.toggle('noFlash',!opts.flash);
    root.classList.toggle('upper',!!opts.upper);
-   info.hidden=!opts.showSong||!info.textContent;root.classList.toggle('hasInfo',!info.hidden);
+   root.classList.toggle('day',!!theme.isDaylight);
+   songInfo(false);
 
    // 完全自定义版：歌词区域整体偏移（世界坐标内平移，跟词/留影仍用同一套坐标）。
    const sx=W*(opts.stageX||0)/100,sy=H*(opts.stageY||0)/100;
    const shift=sx||sy?`${sx.toFixed(1)}px ${sy.toFixed(1)}px`:'';
-   for(const el of [stage,MGL,MGTOP,memory])el.style.translate=shift;
+   for(const el of [stage,MGL,memory])el.style.translate=shift;
    const subColor=colorOf(opts.subColor);
    sub.style.color=subColor||'';info.style.color=subColor||'';
    if(!S.face){
@@ -1729,7 +1916,6 @@ function runFx(now){
    metrics.clear();
    root.style.setProperty('--text',colorOf(opts.textColor)||(opts.palette&&theme.primaryColor)||(theme.isDaylight?'#141418':'#f4f1ea'));
    root.style.setProperty('--accent',colorOf(opts.accentColor)||(opts.palette&&theme.accentColor)||'#ff4d6d');drawLight();
-   S.screens=[{x:0,y:0,w:W,h:H}];
    // 字幕字号/位置与底部安全区联动，避免歌词和翻译互相压字。
    const px=Math.max(10,Math.min(W*.036,H*.034)*(display.subtitleFontScale||1)*(opts.subScale??100)/100);
    root.style.setProperty('--sub',px.toFixed(1)+'px');
@@ -1748,23 +1934,54 @@ function runFx(now){
   for(const el of targets){if(!el)continue;try{el.animate(frames,{duration:d,easing:'cubic-bezier(.2,.72,.25,1)'})}catch{}}
  }
  function schedule(){if(!dead&&raf===null)raf=requestAnimationFrame(render)}
+ function syncPause(isPaused,settle=false){
+   if(isPaused!==paused||isPaused&&settle){for(const a of root.getAnimations({subtree:true})){
+     if(isPaused&&a.playState==='running')a.pause();else if(!isPaused&&a.playState==='paused')a.play();
+   }}
+   paused=isPaused;
+ }
+ // 拉频段滑条只更新对应检测器，避免重排当前字幕或清空一镜到底留影。
+ const sceneSettings=settings.filter(s=>s.key!=='beatBand'&&s.key!=='lightBand');
  function render(now){
    raf=null;if(dead)return;
    const isPaused=!!(ctx.staticMode||ctx.isPaused());if(!isPaused)schedule();
    const dt=stamp==null||paused?0:Math.min(120,Math.max(0,now-stamp));stamp=now;
    const raw=ctx.getSettings()||{},display=ctx.getDisplay?.()||{},theme=ctx.getTheme()||{};
    const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;
-   const key=[w,h,...settings.map(s=>raw[s.key]),theme.accentColor,theme.primaryColor,theme.isDaylight,theme.fontFamilyStack,theme.fontFamily,theme.fontWeight,theme.fontStyle,display.showText,display.showSubtitleTranslation,display.hideTranslationSubtitle,display.lyricsFontScale,display.subtitleFontScale].join('|');
+   const key=[w,h,...sceneSettings.map(s=>raw[s.key]),theme.accentColor,theme.primaryColor,theme.isDaylight,theme.fontFamilyStack,theme.fontFamily,theme.fontWeight,theme.fontStyle,display.showText,display.showSubtitleTranslation,display.hideTranslationSubtitle,display.lyricsFontScale,display.subtitleFontScale].join('|');
    const changed=dirty||key!==config;dirty=false;config=key;
    let index=ctx.staticMode&&ctx.staticLineIndex>=0?ctx.staticLineIndex:ctx.getLineIndex();
-   position=Number(ctx.currentTime.get())||0;
+   position=Number(clock.get())||0;
    if(ctx.staticMode&&S.lines[index])position=S.lines[index].end-.01;
    const jump=lastTime!=null&&(position<lastTime-.08||position-lastTime>.45||isPaused&&Math.abs(position-lastTime)>.025);
    lastTime=position;S.playing=!isPaused;
    if(changed||jump)clear();
    if(changed){W=w;H=h;apply(raw,theme,display)}
+   setRange(wordBeat,raw.beatBand);setRange(lightBeat,raw.lightBand);
    if(display.showText===false){root.hidden=true;return}root.hidden=false;
+   const useBreaks=!ctx.staticMode&&opts.interludeInfo&&!opts.preview;
+   if(useBreaks){
+     if(!duration&&ctx.getDuration){
+       duration=songDuration();if(duration>0)breaks=interludes(S.lines,duration);
+     }
+     const span=lastBreak(position);
+     if(span&&position<span.end){showBreak(span,dt,isPaused);return}
+     if(activeBreak){
+       if(activeBreak.next>=0&&position>=activeBreak.end){
+         if(S.long){
+           activeBreak=null;songInfo(false);
+         }else clear(false,true);
+       }else clear();
+     }
+     // 宿主可能在新一句起唱后仍指向上一句、间奏占位符或 -1。
+     if(span&&span.next>=0&&index<span.next&&position<S.lines[span.next].end)index=span.next;
+   }
    if(!ctx.staticMode)index=trackClock(index);
+   // 太短的占位符不值得切画面，沿用上一句，绝不把省略号放大排版。
+   if(useBreaks&&S.lines[index]?.breakAfter!=null){
+     const marker=S.lines[index];
+     index=position<marker.end?marker.breakAfter:-1;
+   }
    const line=S.lines[index];
    if(!line?.groups.length){if(S.idx!==-1){clear();S.idx=-1}paused=isPaused;return}
    const skip=S.idx>=0&&index!==S.idx&&index!==S.lines[S.idx].next;
@@ -1799,12 +2016,11 @@ function runFx(now){
      beatFrame(playMs);
    }
    if(settle)root.classList.remove('still');
-   if(isPaused!==paused||isPaused&&settle){for(const a of root.getAnimations({subtree:true})){
-     if(isPaused&&a.playState==='running')a.pause();else if(!isPaused&&a.playState==='paused')a.play();
-   }}paused=isPaused;
+   syncPause(isPaused,settle);
  }
  const ro=new ResizeObserver(schedule);ro.observe(host);
- const un=ctx.subscribe(schedule),ut=ctx.currentTime.on?.('change',schedule);
+ const un=ctx.onChange?ctx.onChange(schedule):ctx.subscribe(schedule);
+ const ut=ctx.onLyricTime?ctx.onLyricTime(schedule):ctx.lyricTime?clock.on?.(schedule):clock.on?.('change',schedule);
  function reload(){dirty=true;metrics.clear();schedule()}
  document.fonts?.addEventListener('loadingdone',reload);schedule();
  return ()=>{dead=true;if(raf!==null)cancelAnimationFrame(raf);ro.disconnect();un?.();ut?.();document.fonts?.removeEventListener('loadingdone',reload);clear();host.remove()};
